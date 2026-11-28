@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Ôn Tập Triết Học Mác - Lênin 🌸</title>
+
+    <!-- Google Fonts hỗ trợ tiếng Việt mềm mại, dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Cấu hình Tailwind cho bảng màu pastel hồng phấn - tím lavender - kem dịu mắt -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Quicksand', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FFF8F0',
+                        },
+                        blush: {
+                            50: '#FFF5F8',
+                            100: '#FFF0F5',
+                            200: '#FFE4EC',
+                            300: '#FFC2D4',
+                            400: '#FF8FAB',
+                            500: '#FB6F92',
+                            600: '#E54B75',
+                        },
+                        lavender: {
+                            50: '#F9F6FF',
+                            100: '#F3EEFF',
+                            200: '#E5D9FF',
+                            300: '#C8B6FF',
+                            400: '#A98EFF',
+                            600: '#6D4CC9',
+                        },
+                        mint: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        coral: {
+                            50: '#FFF1F2',
+                            100: '#FFE4E6',
+                            200: '#FECDD3',
+                            300: '#FDA4AF',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        }
+                    },
+                    boxShadow: {
+                        'pastel': '0 12px 32px -8px rgba(251, 111, 146, 0.16), 0 4px 12px -4px rgba(200, 182, 255, 0.16)',
+                        'pastel-sm': '0 4px 14px -2px rgba(251, 111, 146, 0.13)',
+                        'btn-pink': '0 6px 18px -4px rgba(251, 111, 146, 0.45)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Custom CSS cho hiệu ứng trái tim, nền mây pastel và hoạt ảnh mượt mà -->
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, #FFFDF9 0%, #FFF1F6 48%, #F4EEFF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4A3542;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(4deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(12px) rotate(-4deg); }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.15) rotate(14deg); }
+        }
+
+        .animate-float-slow { animation: floatSlow 7.5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 8.5s ease-in-out infinite; }
+        .animate-twinkle { animation: sparkleTwinkle 3.4s ease-in-out infinite; }
+
+        /* Hiệu ứng trái tim lớn nảy bật giữa màn hình */
+        @keyframes bigHeartPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2) rotate(-12deg);
+            }
+            30% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.18) rotate(6deg);
+            }
+            48% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.94) rotate(-3deg);
+            }
+            65% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.04) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -68%) scale(1.25) rotate(4deg);
+            }
+        }
+
+        .big-heart-pop {
+            position: fixed;
+            left: 50%;
+            top: 46%;
+            z-index: 60;
+            pointer-events: none;
+            animation: bigHeartPop 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 12px 24px rgba(251, 111, 146, 0.42));
+        }
+
+        /* Hiệu ứng chùm trái tim pastel bay uốn lượn lên cao */
+        @keyframes floatingHeartDrift {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+            }
+            15% {
+                opacity: 0.95;
+                transform: translate3d(var(--sway-1), -12vh, 0) scale(1.05) rotate(var(--rot-1));
+            }
+            55% {
+                opacity: 0.85;
+                transform: translate3d(var(--sway-2), -46vh, 0) scale(0.96) rotate(var(--rot-2));
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--sway-3), -88vh, 0) scale(0.7) rotate(var(--rot-3));
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            z-index: 55;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: floatingHeartDrift var(--duration) ease-out var(--delay) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+        }
+
+        .animate-gentle-shake {
+            animation: gentleShake 0.34s ease-in-out;
+        }
+
+        .toggle-track {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .toggle-knob {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Thanh cuộn mềm mại cho lưới 100 câu */
+        .pastel-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .pastel-scroll::-webkit-scrollbar-track {
+            background: #FFF0F5;
+            border-radius: 9999px;
+        }
+        .pastel-scroll::-webkit-scrollbar-thumb {
+            background: #FFC2D4;
+            border-radius: 9999px;
+        }
+        .pastel-scroll::-webkit-scrollbar-thumb:hover {
+            background: #FF8FAB;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-blush-300 selection:text-blush-600">
+
+    <!-- Lớp mây & sao lấp lánh trang trí nền -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute -top-16 -left-16 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-blush-300/30 blur-3xl animate-float-slow"></div>
+        <div class="absolute top-1/3 -right-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-lavender-300/30 blur-3xl animate-float-reverse"></div>
+        <div class="absolute -bottom-20 left-1/4 w-72 h-72 rounded-full bg-amber-100/50 blur-3xl animate-float-slow"></div>
+
+        <svg class="absolute top-14 right-[10%] w-6 h-6 text-blush-400/55 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+        </svg>
+        <svg class="absolute top-52 left-[5%] w-5 h-5 text-lavender-400/65 animate-twinkle" style="animation-delay: 1.1s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+        </svg>
+        <svg class="absolute bottom-24 right-[7%] w-7 h-7 text-blush-400/45 animate-twinkle" style="animation-delay: 1.9s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <!-- Lớp chứa hiệu ứng trái tim bay -->
+    <div id="heartEffectsLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-50" aria-hidden="true"></div>
+
+    <!-- Hộp thông báo nổi (Toast) thay thế alert() -->
+    <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+        <div class="bg-white/95 backdrop-blur-md border border-blush-300 text-blush-600 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-pastel flex items-center gap-2 max-w-[92vw]">
+            <span>✨</span>
+            <span id="toastText" class="truncate">Thông báo</span>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận Khôi phục mặc định (thay thế confirm()) -->
+    <div id="confirmResetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4A2E3B]/30 backdrop-blur-xs">
+        <div class="bg-white rounded-[24px] border-2 border-blush-200 shadow-pastel p-6 max-w-sm w-full text-center animate-fade-up">
+            <div class="w-14 h-14 mx-auto rounded-full bg-blush-100 flex items-center justify-center text-2xl mb-3">
+                🎀
+            </div>
+            <h3 class="font-heading text-lg font-bold text-[#4A2E3B]">Khôi phục đáp án mặc định?</h3>
+            <p class="text-sm text-[#7E5D6D] mt-1.5 leading-relaxed">
+                Tất cả các đáp án bạn đã tự chỉnh sửa sẽ quay về đáp án chuẩn ban đầu nhé!
+            </p>
+            <div class="flex items-center justify-center gap-2.5 mt-5">
+                <button id="cancelResetAllBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold bg-blush-50 hover:bg-blush-100 text-blush-600 border border-blush-200 cursor-pointer transition-all">
+                    Để sau
+                </button>
+                <button id="confirmResetAllBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 text-white shadow-btn-pink cursor-pointer transition-all">
+                    Khôi phục ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khung nội dung chính -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-4 sm:py-7 flex flex-col gap-4 sm:gap-5">
+
+        <!-- ========================================================= -->
+        <!-- 1. THANH ĐIỀU KHIỂN TRÊN CÙNG                             -->
+        <!-- ========================================================= -->
+        <header class="bg-white/90 backdrop-blur-md rounded-[24px] border border-blush-200 shadow-pastel p-4 sm:p-5 flex flex-col gap-4">
+            <!-- Hàng 1: Tiêu đề + Công tắc Hiệu ứng trái tim -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5">
+                    <!-- Khung ảnh đại diện: tự tải 1000430659.jpg hoặc bấm vào để chọn ảnh trực tiếp từ máy -->
+                    <button
+                        id="avatarTriggerBtn"
+                        type="button"
+                        title="Bấm để chọn hoặc đổi ảnh đại diện"
+                        aria-label="Chọn hoặc đổi ảnh đại diện"
+                        class="group relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-0.5 bg-gradient-to-br from-blush-400 via-blush-500 to-lavender-400 shadow-btn-pink shrink-0 cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blush-400 focus:ring-offset-2"
+                    >
+                        <div class="w-full h-full rounded-[14px] overflow-hidden bg-gradient-to-br from-blush-200 via-blush-300 to-lavender-300 flex items-center justify-center relative">
+                            <img
+                                id="avatarImg"
+                                alt="Ảnh đại diện Quỳnh Anh"
+                                class="hidden w-full h-full object-cover object-center"
+                            />
+                            <div id="avatarFallback" class="w-full h-full flex flex-col items-center justify-center text-white px-1 text-center">
+                                <span class="text-lg leading-none">📷</span>
+                                <span class="text-[9px] font-extrabold leading-tight mt-0.5 drop-shadow-xs">Chọn ảnh</span>
+                            </div>
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white border border-blush-200 shadow-sm flex items-center justify-center text-[10px] group-hover:scale-110 transition-transform" aria-hidden="true">
+                            💖
+                        </span>
+                    </button>
+                    <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+                    <div>
+                        <div class="flex items-center flex-wrap gap-2">
+                            <h1 class="text-lg sm:text-2xl font-bold text-[#4A2E3B] tracking-tight leading-tight">
+                                Góc Ôn Tập Triết Học Mác - Lênin 🌸
+                            </h1>
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#8F6D7C] mt-0.5 font-medium">
+                            Trọn bộ 100 câu trắc nghiệm ôn thi chuẩn xác — cố lên Quỳnh Anh của anh ơi! 💖
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Công tắc Bật / Tắt Hiệu ứng trái tim (lưu localStorage) -->
+                <div class="flex items-center justify-between sm:justify-end gap-3 bg-blush-50 border border-blush-200 px-3.5 py-2.5 rounded-2xl shrink-0">
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-[#5C3748] flex items-center gap-1">
+                            Hiệu ứng trái tim <span>💖</span>
+                        </span>
+                        <span id="heartStatusText" class="text-[11px] font-bold text-blush-500">
+                            Đang bật
+                        </span>
+                    </div>
+                    <button
+                        id="heartToggleBtn"
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Bật hoặc tắt hiệu ứng trái tim"
+                        class="toggle-track relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full bg-gradient-to-r from-blush-400 to-blush-500 p-1 shadow-inner focus:outline-none focus:ring-2 focus:ring-blush-400 focus:ring-offset-2"
+                    >
+                        <span
+                            id="heartToggleKnob"
+                            class="toggle-knob flex h-6 w-6 translate-x-6 items-center justify-center rounded-full bg-white shadow-md text-xs"
+                        >
+                            💗
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hàng 2: Chọn phạm vi ôn tập (Tất cả, Phần 1-5, Ôn câu làm sai) -->
+            <div class="flex flex-col gap-2 pt-3 border-t border-blush-100">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#9A7485]">
+                        🎀 Chọn phạm vi ôn tập:
+                    </span>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <!-- Nút Trộn câu hỏi -->
+                        <button
+                            id="shuffleBtn"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-lavender-100 hover:bg-lavender-200 active:scale-95 text-lavender-600 border border-lavender-200 transition-all cursor-pointer"
+                        >
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 3 21 3 21 8"></polyline>
+                                <line x1="4" y1="20" x2="21" y2="3"></line>
+                                <polyline points="21 16 21 21 16 21"></polyline>
+                                <line x1="15" y1="15" x2="21" y2="21"></line>
+                                <line x1="4" y1="4" x2="9" y2="9"></line>
+                            </svg>
+                            <span id="shuffleBtnText">Trộn câu hỏi</span>
+                        </button>
+
+                        <!-- Nút Mở / Đóng Bảng lưới 100 câu -->
+                        <button
+                            id="toggleGridBtn"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 hover:bg-blush-100 active:scale-95 text-[#6D4759] border border-blush-200 transition-all cursor-pointer"
+                        >
+                            <span>🗺️</span>
+                            <span id="toggleGridText">Mở bảng câu hỏi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Các nút chọn phạm vi -->
+                <div id="scopeButtons" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button type="button" data-scope="all" class="scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                        Tất cả (1–100)
+                    </button>
+                    <button type="button" data-scope="p1" class="scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                        Phần 1 (1–20)
+                    </button>
+                    <button type="button" data-scope="p2" class="scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                        Phần 2 (21–40)
+                    </button>
+                    <button type="button" data-scope="p3" class="scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                        Phần 3 (41–60)
+                    </button>
+                    <button type="button" data-scope="p4" class="scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                        Phần 4 (61–80)
+                    </button>
+                    <button type="button" data-scope="p5" class="scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                        Phần 5 (81–100)
+                    </button>
+                    <!-- Nút Ôn câu làm sai (chỉ hiện khi có câu sai) -->
+                    <button id="wrongOnlyBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-coral-300 bg-coral-50 hover:bg-coral-100 text-coral-600 transition-all cursor-pointer inline-flex items-center gap-1">
+                        <span>🌷</span>
+                        <span id="wrongOnlyBtnText">Ôn câu làm sai (0)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hàng 3: Thống kê Đúng / Sai / Tiến độ -->
+            <div class="flex flex-col gap-2 pt-2 border-t border-blush-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span id="correctBadge" class="inline-flex items-center gap-1 bg-mint-50 border border-mint-200 text-mint-600 px-3 py-1 rounded-full">
+                            ✅ Đúng: 0
+                        </span>
+                        <span id="wrongBadge" class="inline-flex items-center gap-1 bg-coral-50 border border-coral-200 text-coral-600 px-3 py-1 rounded-full">
+                            🌷 Sai: 0
+                        </span>
+                        <span id="answeredBadge" class="inline-flex items-center gap-1 bg-blush-50 border border-blush-200 text-blush-600 px-3 py-1 rounded-full">
+                            📝 Đã làm: 0 / 100
+                        </span>
+                    </div>
+                    <span id="progressPercentText" class="text-xs font-extrabold text-lavender-600 bg-lavender-50 border border-lavender-200 px-2.5 py-1 rounded-full">
+                        0%
+                    </span>
+                </div>
+
+                <!-- Thanh tiến độ pastel -->
+                <div class="w-full h-3 bg-blush-100 rounded-full overflow-hidden p-0.5">
+                    <div
+                        id="progressBar"
+                        class="h-full rounded-full bg-gradient-to-r from-blush-400 via-blush-500 to-lavender-400 transition-all duration-500 ease-out"
+                        style="width: 0%"
+                    ></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- 2. BẢNG ĐIỀU HƯỚNG 100 CÂU DẠNG LƯỚI (CÓ THỂ MỞ / ĐÓNG)   -->
+        <!-- ========================================================= -->
+        <section id="questionGridPanel" class="hidden bg-white/95 backdrop-blur-md rounded-[24px] border border-blush-200 shadow-pastel p-4 sm:p-5 animate-fade-up">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="font-heading text-sm sm:text-base font-bold text-[#4A2E3B] flex items-center gap-1.5">
+                    <span>🗺️</span>
+                    <span id="gridPanelTitle">Bảng điều hướng nhanh (100 câu)</span>
+                </h2>
+                <!-- Chú thích màu sắc trạng thái -->
+                <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-bold text-[#7A5969]">
+                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blush-500 inline-block"></span> Đang chọn</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-mint-500 inline-block"></span> Đúng</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-coral-500 inline-block"></span> Sai</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blush-100 border border-blush-300 inline-block"></span> Chưa làm</span>
+                </div>
+            </div>
+            <div id="questionGridList" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2 max-h-64 overflow-y-auto pastel-scroll pr-1 py-1">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. KHU VỰC LÀM BÀI TRẮC NGHIỆM                            -->
+        <!-- ========================================================= -->
+        <section id="quizSection" class="bg-white/92 backdrop-blur-md rounded-[24px] border border-blush-200 shadow-pastel p-4 sm:p-7 flex flex-col gap-4 sm:gap-5">
+            <!-- Thanh đầu thẻ câu hỏi: Số câu + Nhãn câu gốc + Nút Sửa đáp án -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center flex-wrap gap-2">
+                    <span id="questionPositionPill" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-blush-400 to-blush-500 text-white shadow-pastel-sm">
+                        Câu 1 / 100
+                    </span>
+                    <span id="questionOriginalIdPill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-lavender-100 text-lavender-600 border border-lavender-200">
+                        📌 Câu số 1 (file gốc)
+                    </span>
+                    <span id="editedBadge" class="hidden inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                        ✏️ Đã chỉnh đáp án
+                    </span>
+                </div>
+
+                <!-- Nút mở hộp Sửa đáp án câu này -->
+                <button
+                    id="editAnswerToggleBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-cream-100 hover:bg-blush-100 text-[#7A5366] border border-blush-200 transition-all cursor-pointer"
+                >
+                    <span>✏️</span>
+                    <span>Sửa đáp án câu này</span>
+                </button>
+            </div>
+
+            <!-- Hộp Sửa đáp án câu này (ẩn/hiện gọn gàng ngay trong thẻ) -->
+            <div id="editAnswerPanel" class="hidden bg-cream-50 border-2 border-dashed border-blush-300 rounded-2xl p-3.5 sm:p-4 animate-fade-up">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-[#5A3446]">
+                            ✏️ Chọn đáp án đúng mới cho <span id="editQuestionLabel">Câu 1</span> (tự lưu vào trình duyệt):
+                        </p>
+                        <p class="text-[11px] text-[#8F6D7C] mt-0.5">
+                            Dùng khi bạn đối chiếu với file PDF gốc hoặc đáp án của giảng viên thấy khác.
+                        </p>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <div id="editOptionBtns" class="flex items-center gap-1.5">
+                            <button type="button" data-ans="0" class="edit-ans-btn w-9 h-9 rounded-xl font-heading font-bold text-sm border-2 transition-all cursor-pointer">A</button>
+                            <button type="button" data-ans="1" class="edit-ans-btn w-9 h-9 rounded-xl font-heading font-bold text-sm border-2 transition-all cursor-pointer">B</button>
+                            <button type="button" data-ans="2" class="edit-ans-btn w-9 h-9 rounded-xl font-heading font-bold text-sm border-2 transition-all cursor-pointer">C</button>
+                            <button type="button" data-ans="3" class="edit-ans-btn w-9 h-9 rounded-xl font-heading font-bold text-sm border-2 transition-all cursor-pointer">D</button>
+                        </div>
+                        <button id="resetThisAnswerBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-blush-50 text-blush-600 border border-blush-200 cursor-pointer transition-all">
+                            Mặc định câu này
+                        </button>
+                        <button id="resetAllAnswersBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-lavender-100 hover:bg-lavender-200 text-lavender-600 border border-lavender-200 cursor-pointer transition-all">
+                            Khôi phục đáp án mặc định
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội dung câu hỏi & 4 đáp án -->
+            <div id="questionContainer" class="animate-fade-up flex flex-col gap-4">
+                <div class="bg-blush-50/75 border border-blush-100 rounded-2xl p-4 sm:p-5">
+                    <h2 id="questionText" class="text-base sm:text-xl font-bold text-[#422835] leading-relaxed">
+                        Đang tải câu hỏi...
+                    </h2>
+                </div>
+
+                <!-- Danh sách 4 phương án A, B, C, D -->
+                <div id="optionsList" class="grid grid-cols-1 gap-2.5 sm:gap-3">
+                    <!-- Render bằng JavaScript -->
+                </div>
+
+                <!-- Hộp phản hồi ngay sau khi chọn -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-3.5 sm:p-4 border animate-fade-up">
+                    <div class="flex items-center gap-3">
+                        <div id="feedbackIcon" class="w-10 h-10 rounded-full flex items-center justify-center text-xl shrink-0">
+                            💖
+                        </div>
+                        <div class="flex-1">
+                            <p id="feedbackTitle" class="font-heading font-bold text-sm sm:text-base"></p>
+                            <p id="feedbackSubtext" class="text-xs sm:text-sm mt-0.5 font-semibold"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh nút điều hướng Câu trước / Câu tiếp + gợi ý phím tắt -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-blush-100">
+                <button
+                    id="prevBtn"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-2xl text-sm font-bold bg-blush-50 hover:bg-blush-100 active:scale-95 text-blush-600 border border-blush-200 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+                >
+                    <span>←</span>
+                    <span>Câu trước</span>
+                </button>
+
+                <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E7B8B]">
+                    <span>⌨️ Mẹo: Dùng phím</span>
+                    <kbd class="px-1.5 py-0.5 rounded-md bg-blush-50 border border-blush-200 text-blush-600 font-bold">←</kbd>
+                    <kbd class="px-1.5 py-0.5 rounded-md bg-blush-50 border border-blush-200 text-blush-600 font-bold">→</kbd>
+                    <span>để chuyển câu nhanh</span>
+                </span>
+
+                <div class="flex items-center gap-2 ml-auto sm:ml-0">
+                    <button
+                        id="finishEarlyBtn"
+                        type="button"
+                        class="inline-flex items-center justify-center gap-1 px-3.5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-lavender-100 hover:bg-lavender-200 active:scale-95 text-lavender-600 border border-lavender-200 transition-all cursor-pointer"
+                    >
+                        <span>🏆</span>
+                        <span class="hidden sm:inline">Tổng kết</span>
+                    </button>
+
+                    <button
+                        id="nextBtn"
+                        type="button"
+                        class="inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 py-3 rounded-2xl text-sm font-bold bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 active:scale-95 text-white shadow-btn-pink transition-all cursor-pointer"
+                    >
+                        <span id="nextBtnLabel">Câu tiếp</span>
+                        <span id="nextBtnArrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. MÀN HÌNH TỔNG KẾT ĐIỂM SỐ & DANH HIỆU                  -->
+        <!-- ========================================================= -->
+        <section id="resultSection" class="hidden bg-white/95 backdrop-blur-md rounded-[24px] border border-blush-200 shadow-pastel p-6 sm:p-8 text-center animate-fade-up">
+            <div class="flex flex-col items-center gap-4 max-w-lg mx-auto">
+                <div id="resultBadgeIcon" class="w-20 h-20 rounded-full bg-gradient-to-br from-blush-200 via-blush-100 to-lavender-200 border-4 border-white shadow-pastel flex items-center justify-center text-4xl">
+                    👑
+                </div>
+
+                <div>
+                    <p id="resultScopeLabel" class="text-xs font-bold uppercase tracking-wider text-blush-500 mb-1">
+                        Tổng kết phạm vi: Tất cả (1–100)
+                    </p>
+                    <h2 id="resultRankTitle" class="text-2xl sm:text-3xl font-bold text-[#4A2E3B]">
+                        Công chúa Triết học Quỳnh Anh 👑
+                    </h2>
+                    <p id="resultMessage" class="text-sm sm:text-base text-[#7E5D6D] mt-2 leading-relaxed">
+                        Quỳnh Anh của anh giỏi thiasaaa! 💖✨
+                    </p>
+                </div>
+
+                <!-- 4 ô thống kê chi tiết -->
+                <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-1">
+                    <div class="bg-blush-50 border border-blush-200 rounded-2xl p-3">
+                        <p class="text-[11px] font-bold text-[#8F6D7C]">Điểm số</p>
+                        <p id="resultScoreText" class="font-heading text-xl font-bold text-blush-600 mt-0.5">0/100</p>
+                    </div>
+                    <div class="bg-lavender-50 border border-lavender-200 rounded-2xl p-3">
+                        <p class="text-[11px] font-bold text-lavender-600">Chính xác</p>
+                        <p id="resultPercentText" class="font-heading text-xl font-bold text-lavender-600 mt-0.5">0%</p>
+                    </div>
+                    <div class="bg-mint-50 border border-mint-200 rounded-2xl p-3">
+                        <p class="text-[11px] font-bold text-mint-600">Câu đúng</p>
+                        <p id="resultCorrectText" class="font-heading text-xl font-bold text-mint-600 mt-0.5">0</p>
+                    </div>
+                    <div class="bg-coral-50 border border-coral-200 rounded-2xl p-3">
+                        <p class="text-[11px] font-bold text-coral-600">Câu sai</p>
+                        <p id="resultWrongText" class="font-heading text-xl font-bold text-coral-600 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <!-- Các nút hành động sau khi tổng kết -->
+                <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-2.5 mt-2">
+                    <button
+                        id="retryWrongBtn"
+                        type="button"
+                        class="hidden w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-coral-500 to-blush-500 hover:from-coral-600 hover:to-blush-600 active:scale-95 text-white shadow-btn-pink transition-all cursor-pointer"
+                    >
+                        <span>🌷</span>
+                        <span id="retryWrongBtnText">Làm lại các câu sai</span>
+                    </button>
+
+                    <button
+                        id="retryScopeBtn"
+                        type="button"
+                        class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-600 active:scale-95 text-white shadow-btn-pink transition-all cursor-pointer"
+                    >
+                        <span>🔄</span>
+                        <span>Làm lại bộ này</span>
+                    </button>
+
+                    <button
+                        id="reviewScopeBtn"
+                        type="button"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-2xl text-sm font-bold bg-blush-50 hover:bg-blush-100 active:scale-95 text-blush-600 border border-blush-200 transition-all cursor-pointer"
+                    >
+                        <span>👀</span>
+                        <span>Xem lại bài</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chân trang -->
+        <footer class="text-center py-2 text-xs text-[#947282] font-semibold">
+            🌸 Chúc Quỳnh Anh của anh ôn thi Triết học Mác - Lênin thật tốt và đạt điểm A+ nhé! 💖
+        </footer>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: DỮ LIỆU ĐỦ 100 CÂU & LOGIC ỨNG DỤNG           -->
+    <!-- ========================================================= -->
+    <script>
+        /**
+         * ==========================================================
+         * DANH SÁCH CHÍNH XÁC 100% ĐỦ 100 CÂU HỎI (ID 1 ĐẾN ID 100)
+         * ==========================================================
+         */
+        const DEFAULT_QUESTIONS = [
+            {
+                id: 1,
+                q: "Triết học Mác - Lênin là gì?",
+                options: [
+                    "Khoa học của mọi khoa học.",
+                    "Hệ thống tri thức lý luận chung nhất về thế giới, về vị trí, vai trò của con người trong thế giới.",
+                    "Khoa học nghiên cứu những quy luật chung nhất của tự nhiên.",
+                    "Khoa học nghiên cứu về con người và sự nghiệp giải phóng con người ra khỏi mọi sự áp bức bất công."
+                ],
+                ans: 1
+            },
+            {
+                id: 2,
+                q: "Triết học Mác - Lênin ra đời trong điều kiện kinh tế – xã hội nào?",
+                options: [
+                    "Phương thức sản xuất tư bản chủ nghĩa đã trở thành phương thức sản xuất thống trị.",
+                    "Phương thức sản xuất tư bản chủ nghĩa mới xuất hiện.",
+                    "Chủ nghĩa tư bản đã trở thành chủ nghĩa đế quốc.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 0
+            },
+            {
+                id: 3,
+                q: "Chủ nghĩa duy vật (CNDV) nào đồng nhất vật chất nói chung với một dạng hay một thuộc tính cụ thể của nó?",
+                options: [
+                    "CNDV biện chứng.",
+                    "CNDV siêu hình thế kỷ 17-18.",
+                    "CNDV trước Mác.",
+                    "CNDV tự phát thời cổ đại."
+                ],
+                ans: 2
+            },
+            {
+                id: 4,
+                q: "Trong định nghĩa về vật chất của V.I.Lênin, đặc tính nào của mọi dạng vật chất là quan trọng nhất để phân biệt nó với ý thức?",
+                options: [
+                    "Tính thực tại khách quan độc lập với ý thức của con người.",
+                    "Tính luôn vận động và biến đổi.",
+                    "Tính có khối lượng và quảng tính.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 0
+            },
+            {
+                id: 5,
+                q: "Bổ sung để được một khẳng định đúng: “Định nghĩa về vật chất của V.I.Lênin...”.",
+                options: [
+                    "thừa nhận vật chất tồn tại bên ngoài và độc lập với ý thức con người, thông qua các dạng cụ thể của vật chất.",
+                    "thừa nhận vật chất nói chung tồn tại vĩnh viễn, tách rời các dạng cụ thể của vật chất.",
+                    "đồng nhất vật chất nói chung với một dạng cụ thể của vật chất.",
+                    "đồng nhất vật chất với khối lượng."
+                ],
+                ans: 0
+            },
+            {
+                id: 6,
+                q: "Bổ sung để được một khẳng định đúng: “Chủ nghĩa duy vật biện chứng...”.",
+                options: [
+                    "không cho rằng thế giới thống nhất ở tính vật chất.",
+                    "không đồng nhất vật chất nói chung với một dạng cụ thể của vật chất.",
+                    "đồng nhất vật chất với ý thức.",
+                    "đồng nhất vật chất nói chung với một dạng cụ thể của vật chất."
+                ],
+                ans: 1
+            },
+            {
+                id: 7,
+                q: "Lập luận nào sau đây phù hợp với quan niệm duy vật biện chứng về vật chất?",
+                options: [
+                    "Vật chất là cái được cảm giác con người đem lại; nhận thức là tìm hiểu cái cảm giác đó.",
+                    "Ý thức chỉ là cái phản ánh vật chất; con người có khả năng nhận thức được thế giới.",
+                    "Có cảm giác mới có vật chất; cảm giác là nội dung mà con người phản ánh trong nhận thức.",
+                    "Vật chất là cái gây nên cảm giác cho con người; nhận thức chỉ là sự sao chép nguyên xi thế giới vật chất."
+                ],
+                ans: 1
+            },
+            {
+                id: 8,
+                q: "Hãy sắp xếp hình thức vận động từ thấp đến cao?",
+                options: [
+                    "Sinh học - xã hội - vật lý - cơ học – hóa học.",
+                    "Vật lý - cơ học – hóa học - sinh học - xã hội.",
+                    "Cơ học - vật lý - hóa học - sinh học - xã hội.",
+                    "Vật lý - hóa học - cơ học - xã hội - sinh học."
+                ],
+                ans: 2
+            },
+            {
+                id: 9,
+                q: "Vì sao đứng im mang tính tương đối?",
+                options: [
+                    "Vì nó chỉ xảy ra trong ý thức.",
+                    "Vì nó chỉ xảy ra trong một mối quan hệ nhất định, đối với một hình thức vận động xác định.",
+                    "Vì nó chỉ xảy ra trong một sự vật nhất định.",
+                    "Vì nó chỉ là quy ước của con người."
+                ],
+                ans: 1
+            },
+            {
+                id: 10,
+                q: "Bổ sung để được một câu đúng theo quan điểm duy vật biện chứng: “Không gian và thời gian...”.",
+                options: [
+                    "chỉ là cảm giác của con người.",
+                    "gắn liền với nhau và với vật chất vận động.",
+                    "không gắn bó với nhau và tồn tại độc lập với vật chất vận động.",
+                    "tồn tại khách quan và tuyệt đối."
+                ],
+                ans: 1
+            },
+            {
+                id: 11,
+                q: "Bổ sung để được một câu đúng theo quan điểm duy vật biện chứng: “Phản ánh là thuộc tính...”.",
+                options: [
+                    "đặc biệt của các dạng vật chất hữu cơ.",
+                    "phổ biến của mọi dạng vật chất.",
+                    "riêng của các dạng vật chất vô cơ.",
+                    "duy nhất của não người."
+                ],
+                ans: 1
+            },
+            {
+                id: 12,
+                q: "Bổ sung để được một câu đúng theo quan điểm duy vật biện chứng: “Ý thức là thuộc tính của...”.",
+                options: [
+                    "vật chất sống.",
+                    "mọi dạng vật chất trong tự nhiên.",
+                    "động vật bậc cao có hệ thần kinh trung ương.",
+                    "một dạng vật chất có tổ chức cao nhất là bộ não con người."
+                ],
+                ans: 3
+            },
+            {
+                id: 13,
+                q: "Theo quan điểm duy vật biện chứng, quá trình ý thức diễn ra dựa trên cơ sở nào?",
+                options: [
+                    "Trên cơ sở trao đổi thông tin một chiều từ đối tượng đến chủ thể.",
+                    "Trên cơ sở trao đổi thông tin hai chiều từ chủ thể đến khách thể và ngược lại.",
+                    "Trên cơ sở trao đổi thông tin một chiều từ chủ thể đến khách thể.",
+                    "Các phương án trả lời còn lại đều sai."
+                ],
+                ans: 1
+            },
+            {
+                id: 14,
+                q: "Nguồn gốc tự nhiên của ý thức là gì?",
+                options: [
+                    "Bộ óc người cùng với thế giới bên ngoài tác động lên bộ óc người.",
+                    "Bộ óc với tính cách là một dạng vật chất có cấu trúc phức tạp, tổ chức tinh vi cùng với các hoạt động sinh lý của hệ thần kinh.",
+                    "Bộ óc và sự phản ánh hiện thực khách quan của con người.",
+                    "Bộ óc với tính cách là một dạng vật chất có cấu trúc phức tạp, tổ chức tinh vi và năng lực phản ánh của thế giới vật chất."
+                ],
+                ans: 0
+            },
+            {
+                id: 15,
+                q: "Nguồn gốc xã hội của ý thức là gì?",
+                options: [
+                    "Hoạt động lao động nặng nhọc và yêu cầu truyền đạt kinh nghiệm của con người.",
+                    "Quá trình hoạt động lao động và giao tiếp ngôn ngữ của con người.",
+                    "Hoạt động giao tiếp ngôn ngữ của con người.",
+                    "Hoạt động lao động cải tạo giới tự nhiên của con người."
+                ],
+                ans: 1
+            },
+            {
+                id: 16,
+                q: "Xét về bản chất, ý thức là gì?",
+                options: [
+                    "Sự phản ánh năng động, sáng tạo hiện thực khách quan vào óc con người, dựa trên các quan hệ xã hội.",
+                    "Hình ảnh chủ quan của thế giới tự nhiên khách quan.",
+                    "Hiện tượng xã hội, mang bản chất xã hội và chỉ chịu sự chi phối bởi các quy luật xã hội.",
+                    "Đời sống tâm linh của con người có nguồn gốc sâu xa từ Thượng đế."
+                ],
+                ans: 0
+            },
+            {
+                id: 17,
+                q: "Yếu tố nào trong kết cấu của ý thức là cơ bản và cốt lõi nhất?",
+                options: [
+                    "Niềm tin, ý chí.",
+                    "Tình cảm.",
+                    "Tri thức.",
+                    "Lý trí."
+                ],
+                ans: 2
+            },
+            {
+                id: 18,
+                q: "Trong mối quan hệ giữa vật chất và ý thức, ý thức có vai trò gì?",
+                options: [
+                    "Tác động đến vật chất thông qua hoạt động thực tiễn của con người.",
+                    "Có khả năng tự chuyển thành hình thức vật chất nhất định để tác động vào hình thức vật chất khác.",
+                    "Tác động trực tiếp đến vật chất.",
+                    "Không có vai trò đối với vật chất, vì hoàn toàn phụ thuộc vào vật chất."
+                ],
+                ans: 0
+            },
+            {
+                id: 19,
+                q: "Về mặt phương pháp luận, mối quan hệ giữa vật chất và ý thức đòi hỏi điều gì?",
+                options: [
+                    "Phải biết phát hiện ra mâu thuẫn để giải quyết kịp thời.",
+                    "Phải dựa trên quan điểm phát triển để hiểu được sự vật vận động như thế nào trong hiện thực.",
+                    "Phải xuất phát từ hiện thực vật chất và biết phát huy tính năng động, sáng tạo của ý thức.",
+                    "Phải dựa trên quan điểm toàn diện để xây dựng kế hoạch đúng và hành động kiên quyết."
+                ],
+                ans: 2
+            },
+            {
+                id: 20,
+                q: "Phép biện chứng duy vật là khoa học nghiên cứu điều gì?",
+                options: [
+                    "Sự vận động, phát triển của mọi sự vật, hiện tượng trong tự nhiên, xã hội và tư duy.",
+                    "Mối liên hệ phổ biến và sự phát triển của mọi sự vật, hiện tượng trong tự nhiên, xã hội và tư duy.",
+                    "Những quy luật phổ biến chi phối sự vận động và phát triển trong tự nhiên, xã hội và tư duy con người.",
+                    "Thế giới quan khoa học và nhân sinh quan cách mạng."
+                ],
+                ans: 2
+            },
+            {
+                id: 21,
+                q: "Theo phép biện chứng duy vật, cái gì nguồn gốc sâu xa gây ra mọi sự vận động, phát triển xảy ra trong thế giới?",
+                options: [
+                    "Cái hích của Thượng đế nằm bên ngoài thế giới.",
+                    "Mâu thuẫn bên trong sự vật, hiện tượng.",
+                    "Mâu thuẫn giữa lực lượng vật chất và lực lượng tinh thần.",
+                    "Khát vọng vươn lên của vạn vật."
+                ],
+                ans: 1
+            },
+            {
+                id: 22,
+                q: "Bổ sung để được một khẳng định đúng theo phép biện chứng duy vật: «Các sự vật, hiện tượng ...».",
+                options: [
+                    "tồn tại biệt lập, tách rời nhau trong sự phát triển.",
+                    "chỉ có những quan hệ bề ngoài mang tính ngẫu nhiên.",
+                    "không thể chuyển hóa lẫn nhau trong những điều kiện nhất định.",
+                    "có mối liên hệ, quy định, ràng buộc lẫn nhau."
+                ],
+                ans: 3
+            },
+            {
+                id: 23,
+                q: "Theo phép biện chứng duy vật, cơ sở tạo nên mối liên hệ phổ biến của vạn vật trong thế giới là gì?",
+                options: [
+                    "Tính thống nhất vật chất của vạn vật trong thế giới.",
+                    "Sự thống trị của các lực lượng tinh thần.",
+                    "Lực vạn vật hấp dẫn tồn tại trong thế giới.",
+                    "Sự tồn tại của thế giới."
+                ],
+                ans: 0
+            },
+            {
+                id: 24,
+                q: "Từ nội dung nguyên lý về mối liên hệ phổ biến của phép biện chứng duy vật chúng ta rút ra những nguyên tắc phương pháp luận nào cho hoạt động nhận thức và thực tiễn?",
+                options: [
+                    "Nguyên tắc phát triển, nguyên tắc toàn diện.",
+                    "Nguyên tắc toàn diện, nguyên tắc lịch sử - cụ thể.",
+                    "Nguyên tắc lịch sử - cụ thể, nguyên tắc phát triển.",
+                    "Nguyên tắc toàn diện, nguyên tắc lịch sử - cụ thể, nguyên tắc phát triển."
+                ],
+                ans: 1
+            },
+            {
+                id: 25,
+                q: "Khi xem xét sự vật, quan điểm toàn diện yêu cầu điều gì?",
+                options: [
+                    "Phải nhấn mạnh mọi yếu tố, mọi mối liên hệ của sự vật.",
+                    "Phải coi các yếu tố, các mối liên hệ của sự vật là ngang nhau.",
+                    "Phải nhận thức sự vật như một hệ thống chỉnh thể bao gồm những mối liên hệ qua lại giữa các yếu tố của nó cũng như giữa nó với các sự vật khác.",
+                    "Phải xem xét các yếu tố, các mối liên hệ cơ bản, quan trọng và bỏ qua những yếu tố, những mối liên hệ không cơ bản, không quan trọng."
+                ],
+                ans: 2
+            },
+            {
+                id: 26,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây đúng?",
+                options: [
+                    "Phát triển là xu hướng chung của sự vận động xảy ra trong thế giới vật chất.",
+                    "Phát triển là xu hướng vận động xảy ra bên ngoài sự ổn định của sự vật.",
+                    "Phát triển là xu hướng vận động cụ thể của các sự vật cá biệt.",
+                    "Phát triển là sự vận động luôn tiến bộ (không có thoái bộ) của thế giới vật chất."
+                ],
+                ans: 0
+            },
+            {
+                id: 27,
+                q: "Bổ sung để được một câu đúng theo phép biện chứng duy vật: “Phát triển là xu hướng vận động...”.",
+                options: [
+                    "luôn tiến bộ của thế giới vật chất, xảy ra bên ngoài sự ổn định của sự vật, do sự giải quyết mâu thuẫn gây ra, thông qua bước nhảy về chất và hướng theo xu thế phủ định của phủ định.",
+                    "từ thấp đến cao, từ đơn giản đến phức tạp, từ chưa hoàn thiện đến hoàn thiện, xảy ra trong thế giới vật chất.",
+                    "từ thấp đến cao, từ đơn giản đến phức tạp, từ chưa hoàn thiện đến hoàn thiện, xảy ra bên ngoài sự vận động cụ thể của các sự vật cá biệt.",
+                    "từ thấp đến cao, từ đơn giản đến phức tạp, từ chưa hoàn thiện đến hoàn thiện, xảy ra bên trong một sự vật cá biệt."
+                ],
+                ans: 1
+            },
+            {
+                id: 28,
+                q: "Khi xem xét sự vật, quan điểm phát triển yêu cầu điều gì?",
+                options: [
+                    "Phải thấy được sự vật sẽ như thế nào trong tương lai.",
+                    "Phải xem xét sự vật trong sự vận động, phát triển của chính nó.",
+                    "Phải thấy được sự tiến bộ mà không cần xem xét những bước thụt lùi của sự vật.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 1
+            },
+            {
+                id: 29,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây đúng?",
+                options: [
+                    "Cái riêng tồn tại trong những cái chung; thông qua những cái riêng mà cái chung biểu hiện sự tồn tại của chính mình.",
+                    "Cái chung chỉ là một bộ phận của cái riêng; cái riêng không gia nhập hết vào trong cái chung.",
+                    "Không phải cái đơn nhất và cái chung, mà là cái riêng và cái chung mới có thể chuyển hóa qua lại lẫn nhau.",
+                    "Cái riêng tồn tại độc lập so với cái chung, và quyết định cái chung."
+                ],
+                ans: 1
+            },
+            {
+                id: 30,
+                q: "Luận điểm nào sau đây phù hợp với phép biện chứng duy vật?",
+                options: [
+                    "Chỉ có cái chung hợp thành bản chất của sự vật mới là cái tất yếu.",
+                    "Mọi cái chung đều là cái tất yếu và mọi cái tất yếu đều là cái chung.",
+                    "Mọi cái chung đều là cái tất yếu nhưng không phải mọi cái tất yếu đều là cái chung.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 0
+            },
+            {
+                id: 31,
+                q: "Yêu cầu nào sau đây trái với ý nghĩa phương pháp luận của cặp phạm trù cái chung và cái riêng?",
+                options: [
+                    "Muốn phát hiện ra cái chung phải xuất phát từ những cái riêng mà không nên xuất phát từ ý muốn chủ quan của con người.",
+                    "Để giải quyết hiệu quả một vấn đề riêng nào đó chúng ta cần phải gác lại các vấn đề chung, đặc biệt là những vấn đề chung đang bất đồng.",
+                    "Phải nắm vững điều kiện, tình hình, quy luật chuyển hóa qua lại giữa cái đơn nhất & cái chung để vạch ra các đối sách thích hợp.",
+                    "Khi áp dụng cái chung vào những cái riêng phải cá biệt hóa nó cho phù hợp với từng cái riêng cụ thể."
+                ],
+                ans: 1
+            },
+            {
+                id: 32,
+                q: "Theo phép biện chứng duy vật thì, trong quan hệ nhân quả khẳng định nào sau đây sai?",
+                options: [
+                    "Nguyên nhân xuất hiện cùng với kết quả.",
+                    "Tuỳ thuộc vào điều kiện khác nhau mà một nguyên nhân có thể sinh ra nhiều hay ít kết quả.",
+                    "Nguyên nhân có trước kết quả.",
+                    "Nguyên nhân sản sinh ra kết quả."
+                ],
+                ans: 0
+            },
+            {
+                id: 33,
+                q: "Luận điểm nào sau đây phù hợp với phép biện chứng duy vật?",
+                options: [
+                    "Không phải hiện tượng nào cũng có nguyên nhân.",
+                    "Mối liên hệ nhân quả chỉ tồn tại khi chúng ta nhận thức được nó.",
+                    "Ý thức con người đã sáng tạo ra mối liên hệ nhân quả.",
+                    "Ý thức con người không sáng tạo ra mối liên hệ nhân quả."
+                ],
+                ans: 3
+            },
+            {
+                id: 34,
+                q: "Bổ sung để được một câu đúng theo phép biện chứng duy vật: “Tất nhiên là cái do những nguyên nhân...”.",
+                options: [
+                    "bên trong sự vật quyết định, trong cùng một điều kiện nó phải xảy ra như thế chứ không thể khác được.",
+                    "bên ngoài sự vật quyết định, trong cùng một điều kiện nó phải xảy ra như thế chứ không thể khác được.",
+                    "bên trong và bên ngoài sự vật quyết định, trong cùng một điều kiện nó phải xảy ra như thế chứ không thể khác được.",
+                    "siêu nhiên chi phối mà con người không thể biết được."
+                ],
+                ans: 0
+            },
+            {
+                id: 35,
+                q: "Bổ sung để được một câu đúng theo phép biện chứng duy vật: “Muốn hoạt động thực tiễn thành công chúng ta phải... để vạch ra đối sách”.",
+                options: [
+                    "dựa vào cả cái tất nhiên lẫn cái ngẫu nhiên",
+                    "dựa vào cái ngẫu nhiên song không xem nhẹ cái tất nhiên",
+                    "dựa vào cái tất nhiên mà không cần dựa vào cái ngẫu nhiên",
+                    "dựa vào cái tất nhiên song không xem nhẹ cái ngẫu nhiên"
+                ],
+                ans: 3
+            },
+            {
+                id: 36,
+                q: "Theo phép biện chứng duy vật, nội dung của sự vật là gì?",
+                options: [
+                    "Là tất cả những thuộc tính lặp lại ở nhiều sự vật.",
+                    "Là tổng hợp tất cả những mặt bản chất của sự vật.",
+                    "Là toàn bộ những mặt, những yếu tố, quá trình tạo nên sự vật.",
+                    "Là phương thức tồn tại và phát triển của sự vật, là mối liên hệ tương đối bền vững bên trong sự vật."
+                ],
+                ans: 2
+            },
+            {
+                id: 37,
+                q: "Bổ sung để được một câu đúng theo phép biện chứng duy vật: “Muốn hoạt động thực tiễn thành công chúng ta phải... để vạch ra đối sách”.",
+                options: [
+                    "bỏ qua tất cả những hình thức khác nhau chỉ lưu ý đến các hình thức giống nhau",
+                    "biết sử dụng nhuần nhuyễn một hình thức ưa thích",
+                    "biết sử dụng nhiều hình thức khác nhau cho những nội dung khác nhau",
+                    "coi các hình thức khác nhau có vai trò như nhau"
+                ],
+                ans: 2
+            },
+            {
+                id: 38,
+                q: "Bổ sung để được một câu đúng theo phép biện chứng duy vật: “Muốn hoạt động thực tiễn thành công chúng ta phải chú ý đến ... để vạch ra đối sách”.",
+                options: [
+                    "nội dung",
+                    "hình thức",
+                    "hình thức song không bỏ qua nội dung",
+                    "nội dung song không bỏ qua hình thức"
+                ],
+                ans: 3
+            },
+            {
+                id: 39,
+                q: "Theo phép biện chứng duy vật, bản chất là gì?",
+                options: [
+                    "Là tổng hợp tất cả các mặt, mối liên hệ tất nhiên, tương đối ổn định bên trong sự vật.",
+                    "Là phương thức tồn tại và phát triển của sự vật, là mối liên hệ tương đối bền vững bên trong sự vật.",
+                    "Là tổng hợp tất cả những mặt, những yếu tố, quá trình tạo nên sự vật.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 0
+            },
+            {
+                id: 40,
+                q: "Theo phép biện chứng duy vật, hiện tượng là gì?",
+                options: [
+                    "Là cái xuyên tạc bản chất của sự vật.",
+                    "Là một mặt của bản chất.",
+                    "Là những biểu hiện cụ thể của bản chất ở những điều kiện cụ thể.",
+                    "Là hình thức của sự vật."
+                ],
+                ans: 2
+            },
+            {
+                id: 41,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây sai?",
+                options: [
+                    "Về cơ bản, hiện tượng và bản chất thống nhất với nhau.",
+                    "Có hiện tượng biểu hiện đúng bản chất nhưng cũng có hiện tượng biểu hiện không đúng bản chất.",
+                    "Để hành động hiệu quả, chúng ta không chỉ dựa vào bản chất mà trước tiên cần xuất phát từ hiện tượng.",
+                    "Hiện tượng và bản chất là những cái đối lập nhau."
+                ],
+                ans: 2
+            },
+            {
+                id: 42,
+                q: "Bổ sung để được một định nghĩa đúng theo phép biện chứng duy vật: “Hiện thực là phạm trù triết học dùng để chỉ ...”.",
+                options: [
+                    "cái đã, đang và sẽ có.",
+                    "cái sẽ có.",
+                    "cái đã có.",
+                    "cái hiện có."
+                ],
+                ans: 3
+            },
+            {
+                id: 43,
+                q: "Bổ sung để được một định nghĩa đúng theo phép biện chứng duy vật: “Khả năng là phạm trù triết học dùng để chỉ ...”.",
+                options: [
+                    "cái chưa chắc chắn có, nhưng chắc chắn sẽ có trong tương lai.",
+                    "cái không hợp quy luật, phi hiện thực, không bao giờ xuất hiện.",
+                    "cái hợp quy luật nhưng chỉ tồn tại dưới dạng tiềm năng, không thể biến thành cái hiện thực.",
+                    "cái chưa xuất hiện, song sẽ xuất hiện để trở thành cái hiện thực khi điều kiện hội đủ."
+                ],
+                ans: 3
+            },
+            {
+                id: 44,
+                q: "Bổ sung để được một câu đúng theo phép biện chứng duy vật: “Muốn hoạt động thực tiễn thành công chúng ta phải ... để vạch ra đối sách”.",
+                options: [
+                    "dựa vào hiện thực, song cũng phải tính đến khả năng",
+                    "dựa vào khả năng, song cũng phải tính đến hiện thực",
+                    "dựa vào cả hiện thực lẫn khả năng",
+                    "tuỳ từng trường hợp mà nên dựa vào khả năng hay dựa vào hiện thực"
+                ],
+                ans: 0
+            },
+            {
+                id: 45,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây sai?",
+                options: [
+                    "Không có chất thuần túy tồn tại bên ngoài sự vật.",
+                    "Chỉ có sự vật có chất mới tồn tại.",
+                    "Chỉ có sự vật có vô vàn chất mới tồn tại.",
+                    "Sự vật và chất hoàn toàn đồng nhất với nhau."
+                ],
+                ans: 3
+            },
+            {
+                id: 46,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây sai?",
+                options: [
+                    "Lượng là tính quy định vốn có của sự vật.",
+                    "Lượng nói lên quy mô, trình độ phát triển của sự vật.",
+                    "Lượng phụ thuộc vào ý chí của con người.",
+                    "Lượng tồn tại khách quan gắn liền với sự vật."
+                ],
+                ans: 2
+            },
+            {
+                id: 47,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây sai?",
+                options: [
+                    "Chất của sự vật phụ thuộc vào cấu trúc của sự vật.",
+                    "Chất của sự vật phụ thuộc vào yếu tố cấu thành sự vật.",
+                    "Chất của sự vật chỉ phụ thuộc vào số lượng các yếu tố cấu thành sự vật.",
+                    "Chất của sự vật phụ thuộc vào đặc tính cơ bản của sự vật."
+                ],
+                ans: 2
+            },
+            {
+                id: 48,
+                q: "Phạm trù “độ” trong quy luật Lượng – chất được hiểu như thế nào?",
+                options: [
+                    "Sự biến đổi về chất mà lượng không thay đổi.",
+                    "Khoảng giới hạn trong đó sự thay đổi về lượng chưa làm thay đổi căn bản về chất.",
+                    "Sự biến đổi về chất và lượng.",
+                    "Khoảng giới hạn trong đó sự thay đổi về lượng bất kỳ cũng làm biến đổi về chất."
+                ],
+                ans: 1
+            },
+            {
+                id: 49,
+                q: "Luận điểm nào sau đây xuất phát từ nội dung quy luật Lượng - chất?",
+                options: [
+                    "Khi chất của sự vật có sự thay đổi đến độ nào đó thì lượng của sự vật cũng thay đổi, sự vật mới xuất hiện với chất mới và lượng mới thống nhất với nhau.",
+                    "Chất của sự vật là cái dễ thay đổi hơn lượng của nó.",
+                    "Khi lượng của sự vật có sự thay đổi đến một mức độ nào đó thì chất của sự vật mới thay đổi.",
+                    "Khi lượng của sự vật thay đổi thì chất của sự vật cũng thay đổi theo, sự vật mới xuất hiện với chất mới và lượng mới thống nhất với nhau."
+                ],
+                ans: 2
+            },
+            {
+                id: 50,
+                q: "Qui luật chuyển hóa từ sự thay đổi về lượng dẫn đến sự thay đổi về chất, và ngược lại nói lên phương diện nào của sự phát triển?",
+                options: [
+                    "Khuynh hướng của sự vận động và phát triển.",
+                    "Cách thức của sự vận động và phát triển.",
+                    "Nguồn gốc của sự vận động và phát triển.",
+                    "Động lực của sự vận động và phát triển."
+                ],
+                ans: 1
+            },
+            {
+                id: 51,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sau đây sai?",
+                options: [
+                    "Sự thống nhất và đấu tranh của các mặt đối lập là nguồn gốc của sự vận động và phát triển.",
+                    "Có thể định nghĩa vắn tắt, phép biện chứng là học thuyết về sự thống nhất của các mặt đối lập.",
+                    "Mọi sự vật đều chứa trong mình những mặt hay khuynh hướng đối lập nhau, chúng tạo thành mâu thuẫn trong bản thân sự vật đó.",
+                    "Mọi sự vật đều chứa trong mình những mặt hay khuynh hướng đối lập nhau, nhưng chúng chỉ thống nhất với nhau chứ không xung đột nhau."
+                ],
+                ans: 3
+            },
+            {
+                id: 52,
+                q: "Mâu thuẫn nào tồn tại trong suốt quá trình vận động và phát triển của bản thân sự vật?",
+                options: [
+                    "Mâu thuẫn thứ yếu.",
+                    "Mâu thuẫn không cơ bản.",
+                    "Mâu thuẫn cơ bản.",
+                    "Mâu thuẫn đối kháng."
+                ],
+                ans: 2
+            },
+            {
+                id: 53,
+                q: "Mâu thuẫn nổi lên hàng đầu ở một giai đoạn phát triển của sự vật và chi phối các mâu thuẫn khác trong giai đoạn đó gọi là gì?",
+                options: [
+                    "Mâu thuẫn chủ yếu.",
+                    "Mâu thuẫn cơ bản.",
+                    "Mâu thuẫn đối kháng.",
+                    "Mâu thuẫn bên trong."
+                ],
+                ans: 0
+            },
+            {
+                id: 54,
+                q: "Sự chuyển hoá của các mặt đối lập của mâu thuẫn biện chứng được hiểu như thế nào?",
+                options: [
+                    "Cả hai mặt đối lập hoàn toàn không còn tồn tại.",
+                    "Mặt đối lập này tiêu diệt mặt đối lập kia.",
+                    "Cả hai mặt đối lập tự phủ định chính mình.",
+                    "Cả hai mặt đối lập đổi chỗ cho nhau."
+                ],
+                ans: 2
+            },
+            {
+                id: 55,
+                q: "Hoàn thiện câu của V.I.Lênin: “Sự phân đôi của cái thống nhất và sự nhận thức các bộ phận mâu thuẫn của nó, đó là thực chất của...”.",
+                options: [
+                    "phép biện chứng duy vật.",
+                    "phép biện chứng.",
+                    "nhận thức luận duy vật biện chứng.",
+                    "nhận thức luận biện chứng."
+                ],
+                ans: 1
+            },
+            {
+                id: 56,
+                q: "Qui luật thống nhất và đấu tranh của các mặt đối lập chỉ rõ phương diện nào của sự vận động và phát triển?",
+                options: [
+                    "Khuynh hướng của sự vận động và phát triển.",
+                    "Nguồn gốc và động lực của sự vận động và phát triển.",
+                    "Cách thức của sự vận động và phát triển.",
+                    "Nội dung của sự vận động và phát triển."
+                ],
+                ans: 1
+            },
+            {
+                id: 57,
+                q: "Theo phép biện chứng duy vật, quá trình phủ định biện chứng có cội nguồn từ đâu?",
+                options: [
+                    "Từ mong muốn của con người làm cho mọi vật trở nên tốt đẹp.",
+                    "Từ việc giải quyết mâu thuẫn bên trong của sự vật.",
+                    "Từ những thế lực bên ngoài sự vật.",
+                    "Từ những yếu tố siêu nhiên hay tiền định có sẵn trong sự vật."
+                ],
+                ans: 1
+            },
+            {
+                id: 58,
+                q: "Theo phép biện chứng duy vật, phủ định biện chứng tất yếu dẫn đến điều gì?",
+                options: [
+                    "Thủ tiêu toàn bộ cái cũ, sự tất thắng ngay của cái mới.",
+                    "Sự vật cũ mất đi, sự phát triển tạm thời bị gián đoạn.",
+                    "Sự phát triển của sự vật trên cơ sở kế thừa có chọn lọc từ cái cũ.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 2
+            },
+            {
+                id: 59,
+                q: "Theo phép biện chứng duy vật, luận điểm nào sai?",
+                options: [
+                    "Phủ định của phủ định mở đầu một chu kỳ mới trong sự phát triển của sự vật.",
+                    "Phủ định của phủ định kết thúc sự phát triển của sự vật.",
+                    "Phủ định của phủ định kết thúc một chu kỳ phát triển của sự vật.",
+                    "Phủ định của phủ định làm cho sự vật dường như quay trở lại ban đầu nhưng trên cơ sở cao hơn."
+                ],
+                ans: 1
+            },
+            {
+                id: 60,
+                q: "Qui luật phủ định của phủ định vạch rõ phương diện nào của sự phát triển?",
+                options: [
+                    "Nội dung, cách thức của sự vận động và phát triển.",
+                    "Xu hướng, xu thế của sự vận động và phát triển.",
+                    "Nguồn gốc, động lực của sự vận động và phát triển.",
+                    "Các phương án trả lời còn lại đều sai."
+                ],
+                ans: 1
+            },
+            {
+                id: 61,
+                q: "Theo quan điểm biện chứng duy vật, thực tiễn là gì?",
+                options: [
+                    "Là hoạt động vật chất có mục đích, mang tính lịch sử - xã hội của con người, nhằm cải tạo tự nhiên và xã hội.",
+                    "Là hoạt động tinh thần có mục đích, mang tính năng động của con người, nhằm sáng tạo ra giới tự nhiên và đời sống xã hội của con người.",
+                    "Là hoạt động vật chất mang tính lịch sử xã hội của con người, nhằm cải tạo tự nhiên và xã hội.",
+                    "Là toàn bộ hoạt động vật chất và hoạt động tinh thần của con người."
+                ],
+                ans: 0
+            },
+            {
+                id: 62,
+                q: "Hình thức cơ bản nhất của hoạt động thực tiễn là gì?",
+                options: [
+                    "Thực tiễn sản xuất vật chất.",
+                    "Thực tiễn chính trị – xã hội.",
+                    "Thực tiễn thực nghiệm khoa học.",
+                    "Thực tiễn giao tiếp cộng đồng."
+                ],
+                ans: 0
+            },
+            {
+                id: 63,
+                q: "Bổ sung để được một câu đúng: “Theo phép biện chứng duy vật, thực tiễn là... của nhận thức».",
+                options: [
+                    "cơ sở, nguồn gốc",
+                    "động lực",
+                    "mục đích",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 3
+            },
+            {
+                id: 64,
+                q: "Con đường biện chứng của quá trình nhận thức phải diễn ra như thế nào?",
+                options: [
+                    "Từ nhận thức lý tính đến nhận thức cảm tính.",
+                    "Từ trực quan sinh động đến tư duy trừu tượng, từ tư duy trừu tượng đến thực tiễn.",
+                    "Từ tư duy trừu tượng đến trực quan sinh động, từ trực quan sinh động đến thực tiễn.",
+                    "Từ trực quan sinh động đến thực tiễn, từ thực tiễn đến tư duy trừu tượng."
+                ],
+                ans: 1
+            },
+            {
+                id: 65,
+                q: "Nhận thức cảm tính có tính chất như thế nào?",
+                options: [
+                    "Sinh động, cụ thể, trực tiếp, sâu sắc.",
+                    "Trực tiếp, trừu tượng, khái quát, hời hợt.",
+                    "Sinh động, trừu tượng, trực tiếp, sâu sắc.",
+                    "Sinh động, cụ thể, trực tiếp, hời hợt."
+                ],
+                ans: 3
+            },
+            {
+                id: 66,
+                q: "Nhận thức lý tính có tính chất như thế nào?",
+                options: [
+                    "Trừu tượng, gián tiếp, khái quát, hời hợt.",
+                    "Trừu tượng, trực tiếp, khái quát, sâu sắc.",
+                    "Sâu sắc, trừu tượng, gián tiếp, khái quát.",
+                    "Sinh động, trừu tượng, gián tiếp, sâu sắc."
+                ],
+                ans: 2
+            },
+            {
+                id: 67,
+                q: "Theo phép biện chứng duy vật, định nghĩa nào sau đây đúng?",
+                options: [
+                    "Chân lý là lý luận của kẻ mạnh.",
+                    "Chân lý là tri thức rõ ràng, trong sáng, không có một tí nghi ngờ nào cả.",
+                    "Chân lý là tri thức phù hợp với khách thể mà nó phản ánh và được kiểm nghiệm qua thực tiễn.",
+                    "Chân lý là tư tưởng được nhiều người thừa nhận là đúng."
+                ],
+                ans: 2
+            },
+            {
+                id: 68,
+                q: "Bổ sung để được một định nghĩa đúng theo phép biện chứng duy vật: “Chân lý tương đối là ...”.",
+                options: [
+                    "tri thức phản ánh đúng song chưa đủ về hiện thực.",
+                    "tri thức đúng với người này nhưng không đúng với người khác.",
+                    "sự tổng hợp những hiểu biết không mang tính tuyệt đối của con người.",
+                    "tri thức mang tính quy ước do một thời đại hay một số nhà khoa học đưa ra để tiện lợi trong nhận thức thế giới."
+                ],
+                ans: 0
+            },
+            {
+                id: 69,
+                q: "Bổ sung để được một định nghĩa đúng theo phép biện chứng duy vật: “Chân lý tuyệt đối là ...”.",
+                options: [
+                    "tri thức tuyệt đối đúng, phản ánh phù hợp với đối tượng trong mọi điều kiện cụ thể.",
+                    "tổng vô hạn những chân lý tương đối.",
+                    "công thức, sơ đồ lý luận chung của mọi cá nhân, dân tộc, được sử dụng trong mọi hoàn cảnh.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 1
+            },
+            {
+                id: 70,
+                q: "Theo quan điểm biện chứng duy vật, tiêu chuẩn của chân lý là gì?",
+                options: [
+                    "Là tri thức đã được kiểm nghiệm, đồng thời được nhiều người công nhận.",
+                    "Là tính phi mâu thuẫn, tính rõ ràng hiển nhiên của tư tưởng.",
+                    "Là lời nói, việc làm của các bậc vĩ nhân.",
+                    "Là thực tiễn, cuộc sống của con người."
+                ],
+                ans: 3
+            },
+            {
+                id: 71,
+                q: "Bổ khuyết câu của V.I.Lênin: “Vấn đề tìm hiểu xem tư duy của con người có thể đạt tới chân lý khách quan hay không, hoàn toàn không phải là một vấn đề ...(1)... mà là một vấn đề ...(2)... Chính trong ...(3)... mà con người phải chứng minh chân lý.”",
+                options: [
+                    "1 – thực tiễn, 2 – lý luận, 3 – nhận thức",
+                    "1 – nhận thức, 2 – lý luận, 3 – thực tiễn",
+                    "1 – lý luận, 2 – thực tiễn, 3 – thực tiễn",
+                    "1 – thực tiễn, 2 – lý luận, 3 – lý luận"
+                ],
+                ans: 2
+            },
+            {
+                id: 72,
+                q: "Phương thức sản xuất là gì?",
+                options: [
+                    "Cách thức con người quan hệ với tự nhiên.",
+                    "Cách thức chiếm đoạt lấy sản phẩm để sinh tồn.",
+                    "Cách thức của con người thực hiện sản xuất vật chất ở mỗi giai đoạn lịch sử.",
+                    "Cách thức con người quan hệ với nhau trong sản xuất."
+                ],
+                ans: 2
+            },
+            {
+                id: 73,
+                q: "Yếu tố hàng đầu của lực lượng sản xuất là gì?",
+                options: [
+                    "Người lao động.",
+                    "Tư liệu sản xuất.",
+                    "Đối tượng lao động.",
+                    "Công cụ lao động."
+                ],
+                ans: 0
+            },
+            {
+                id: 74,
+                q: "Lực lượng sản xuất bao gồm các yếu tố nào?",
+                options: [
+                    "Tư liệu sản xuất và người lao động.",
+                    "Tư liệu sản xuất, công cụ lao động và người lao động.",
+                    "Tư liệu sản xuất, công cụ lao động, người lao động và phương tiện lao động.",
+                    "Tư liệu sản xuất, công cụ lao động, người lao động, phương tiện lao động và đối tượng lao động."
+                ],
+                ans: 0
+            },
+            {
+                id: 75,
+                q: "Yếu tố nào trong lực lượng sản xuất là động nhất, cách mạng nhất?",
+                options: [
+                    "Người lao động.",
+                    "Khoa học và công nghệ hiện đại.",
+                    "Công cụ lao động.",
+                    "Kỹ năng lao động."
+                ],
+                ans: 2
+            },
+            {
+                id: 76,
+                q: "Yếu tố nào sau đây không thuộc về quan hệ sản xuất?",
+                options: [
+                    "Quan hệ giữa người với người trong việc sở hữu đối với tư liệu sản xuất.",
+                    "Quan hệ giữa người với người trong việc tổ chức và quản lý sản xuất.",
+                    "Quan hệ giữa người với người trong việc áp dụng các thành tựu khoa học vào sản xuất.",
+                    "Quan hệ giữa người với người trong việc phân phối sản phẩm lao động."
+                ],
+                ans: 2
+            },
+            {
+                id: 77,
+                q: "Theo quan điểm duy vật lịch sử, luận điểm nào sau đây đúng?",
+                options: [
+                    "Trong ba mặt của quan hệ sản xuất thì quan hệ sở hữu tư liệu sản xuất giữ vai trò cơ bản.",
+                    "Trong ba mặt của quan hệ sản xuất thì quan hệ tổ chức, quản lý giữ vai trò cơ bản.",
+                    "Trong ba mặt của quan hệ sản xuất thì quan hệ phân phối sản phẩm giữ vai trò cơ bản.",
+                    "Tùy từng trường hợp mà chúng ta xác định mặt nào trong ba mặt của quan hệ sản xuất có vai trò cơ bản."
+                ],
+                ans: 0
+            },
+            {
+                id: 78,
+                q: "Trình độ của lực lượng sản xuất biểu hiện ở chỗ nào?",
+                options: [
+                    "Nó sản xuất ra cái gì cho xã hội.",
+                    "Trình độ của người lao động và công cụ lao động; việc tổ chức và phân công lao động.",
+                    "Khối lượng sản phẩm nhiều hay ít mà xã hội tạo ra.",
+                    "Các phương án trả lời còn lại đều đúng."
+                ],
+                ans: 1
+            },
+            {
+                id: 79,
+                q: "Điều nào sau đây thể hiện mối quan hệ biện chứng giữa lực lượng sản xuất và quan hệ sản xuất?",
+                options: [
+                    "Quan hệ sản xuất quyết định lực lượng sản xuất; lực lượng sản xuất có tính độc lập tương đối so với quan hệ sản xuất và tác động trở lại quan hệ sản xuất.",
+                    "Tùy từng trường hợp mà lực lượng sản xuất quyết định quan hệ sản xuất, hay quan hệ sản xuất quyết định lực lượng sản xuất.",
+                    "Lực lượng sản xuất quyết định trực tiếp quan hệ sản xuất; quan hệ sản xuất quyết định gián tiếp lực lượng sản xuất.",
+                    "Lực lượng sản xuất quyết định quan hệ sản xuất; quan hệ sản xuất có tính độc lập tương đối so với lực lượng sản xuất và tác động trở lại lực lượng sản xuất."
+                ],
+                ans: 3
+            },
+            {
+                id: 80,
+                q: "Trong chủ nghĩa duy vật lịch sử, cơ sở hạ tầng là khái niệm dùng để chỉ điều gì?",
+                options: [
+                    "Toàn bộ các quan hệ sản xuất hợp thành kết cấu kinh tế của một xã hội nhất định.",
+                    "Toàn bộ lực lượng sản xuất hợp thành cơ sở vật chất kỹ thuật của một xã hội nhất định.",
+                    "Toàn bộ lực lượng sản xuất và quan hệ sản xuất.",
+                    "Các công trình được xây dựng phục vụ cho các hoạt động của xã hội."
+                ],
+                ans: 0
+            },
+            {
+                id: 81,
+                q: "Đặc trưng nào của kiến trúc thượng tầng trong xã hội có đối kháng giai cấp thể hiện rõ nét nhất?",
+                options: [
+                    "Truyền thống của dân tộc.",
+                    "Tư tưởng của giai cấp bị trị.",
+                    "Tư tưởng của giai cấp thống trị.",
+                    "Sự dung hòa giữa tư tưởng của giai cấp thống trị và tư tưởng của giai cấp bị trị."
+                ],
+                ans: 2
+            },
+            {
+                id: 82,
+                q: "Tính đối kháng của kiến trúc thượng tầng, xét cho cùng, do cái gì qui định?",
+                options: [
+                    "Sự xung đột gay gắt về quan điểm, lối sống.",
+                    "Mâu thuẫn đối kháng giữa các giai cấp.",
+                    "Tranh giành quyết liệt quyền lực chính trị.",
+                    "Sự đối kháng trong cơ sở hạ tầng."
+                ],
+                ans: 3
+            },
+            {
+                id: 83,
+                q: "Điều nào sau đây thể hiện mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng?",
+                options: [
+                    "Kiến trúc thượng tầng quyết định cơ sở hạ tầng; cơ sở hạ tầng có tính độc lập tương đối so với kiến trúc thượng tầng và tác động trở lại kiến trúc thượng tầng.",
+                    "Cơ sở hạ tầng quyết định kiến trúc thượng tầng; kiến trúc thượng tầng có tính độc lập tương đối so với cơ sở hạ tầng và tác động trở lại cơ sở hạ tầng.",
+                    "Tùy từng trường hợp mà cơ sở hạ tầng quyết định kiến trúc thượng tầng, hay kiến trúc thượng tầng quyết định cơ sở hạ tầng.",
+                    "Cơ sở hạ tầng quyết định trực tiếp kiến trúc thượng tầng; kiến trúc thượng tầng quyết định gián tiếp cơ sở hạ tầng."
+                ],
+                ans: 1
+            },
+            {
+                id: 84,
+                q: "Nguồn gốc vận động và phát triển của các hình thái kinh tế - xã hội là gì?",
+                options: [
+                    "Sự tăng lên không ngừng của năng suất lao động.",
+                    "Sự phát triển liên tục của lực lượng sản xuất.",
+                    "Quần chúng nhân dân không ngừng nổi dậy đấu tranh chống các thế lực phản động trong xã hội.",
+                    "Mâu thuẫn giai - tầng trong xã hội, sự thay đổi của quan hệ sản xuất."
+                ],
+                ans: 1
+            },
+            {
+                id: 85,
+                q: "Lực lượng sản xuất có vai trò như thế nào trong một hình thái kinh tế - xã hội?",
+                options: [
+                    "Nền tảng vật chất - kỹ thuật của xã hội.",
+                    "Bảo vệ trật tự kinh tế của xã hội.",
+                    "Quy định thái độ và hành vi của con người trong xã hội.",
+                    "Quy định mọi quan hệ xã hội."
+                ],
+                ans: 0
+            },
+            {
+                id: 86,
+                q: "Quan hệ sản xuất có vai trò gì trong một hình thái kinh tế - xã hội?",
+                options: [
+                    "Quy định cơ sở vật chất - kỹ thuật.",
+                    "Duy trì và bảo vệ cơ sở hạ tầng.",
+                    "Quy định trình độ (tính chất) của lực lượng sản xuất và kiến trúc thượng tầng của xã hội.",
+                    "Quy định mọi quan hệ xã hội, nói lên thực chất của hình thái kinh tế - xã hội."
+                ],
+                ans: 3
+            },
+            {
+                id: 87,
+                q: "Ý thức xã hội có thể phân chia thành những cấp độ nào?",
+                options: [
+                    "Ý thức nhân loại, ý thức dân tộc và ý thức giai cấp.",
+                    "Ý thức chung và ý thức riêng.",
+                    "Ý thức thông thường và ý thức lý luận.",
+                    "Ý thức cá nhân và ý thức tập thể."
+                ],
+                ans: 2
+            },
+            {
+                id: 88,
+                q: "Điều kiện cơ bản để ý thức xã hội có thể tác động đến tồn tại xã hội là gì?",
+                options: [
+                    "Hoạt động thực tiễn của con người.",
+                    "Ý thức xã hội phải có tính vượt trước.",
+                    "Chuẩn bị đầy đủ những điều kiện vật chất.",
+                    "Ý thức xã hội phù hợp với tồn tại xã hội."
+                ],
+                ans: 0
+            },
+            {
+                id: 89,
+                q: "Quy luật xã hội nào giữ vai trò quyết định đối với sự vận động và phát triển của xã hội?",
+                options: [
+                    "Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất.",
+                    "Quy luật tồn tại xã hội quyết định ý thức xã hội.",
+                    "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng.",
+                    "Quy luật đấu tranh giai cấp."
+                ],
+                ans: 0
+            },
+            {
+                id: 90,
+                q: "Thực chất của mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng là gì?",
+                options: [
+                    "Quan hệ giữa đời sống vật chất và đời sống tinh thần xã hội.",
+                    "Quan hệ giữa kinh tế và chính trị.",
+                    "Quan hệ giữa các giai cấp có lợi ích đối kháng nhau.",
+                    "Quan hệ giữa tồn tại xã hội với ý thức xã hội."
+                ],
+                ans: 1
+            },
+            {
+                id: 91,
+                q: "C.Mác viết: “Tôi coi sự phát triển của các hình thái kinh tế – xã hội là một quá trình lịch sử – tự nhiên”, được hiểu theo nghĩa nào sau đây?",
+                options: [
+                    "Sự phát triển của các HT KT-XH cũng giống như sự phát triển của tự nhiên, chỉ xảy ra bên ngoài hoạt động có ý thức của con người.",
+                    "Sự phát triển của các HT KT-XH chỉ tuân theo quy luật khách quan của xã hội.",
+                    "Sự phát triển của các HT KT-XH vừa tuân theo các quy luật chung của xã hội vừa bị chi phối bởi điều kiện cụ thể của mỗi quốc gia, dân tộc.",
+                    "Sự phát triển của các HT KT-XH chỉ tuân theo các quy luật chung."
+                ],
+                ans: 2
+            },
+            {
+                id: 92,
+                q: "Đấu tranh giai cấp, xét đến cùng, nhằm vào mục đích gì?",
+                options: [
+                    "Phát triển sản xuất.",
+                    "Giải quyết mâu thuẫn giai cấp, giành lấy lợi ích kinh tế.",
+                    "Lật đổ sự áp bức của giai cấp thống trị phản động, giành lấy chính quyền về tay giai cấp cách mạng.",
+                    "Xóa bỏ chế độ tư hữu, thủ tiêu xã hội có giai cấp."
+                ],
+                ans: 0
+            },
+            {
+                id: 93,
+                q: "Điều cơ bản nào cho phép phân biệt các giai cấp khác nhau trong xã hội?",
+                options: [
+                    "Sự khác nhau về quan hệ đối với việc sở hữu tư liệu sản xuất.",
+                    "Sự khác nhau về phương thức và quy mô thu nhập.",
+                    "Sự khác nhau về địa vị trong một trật tự kinh tế - xã hội.",
+                    "Sự khác nhau về vai trò trong hệ thống tổ chức, quản lý sản xuất."
+                ],
+                ans: 0
+            },
+            {
+                id: 94,
+                q: "Cái gì là nguồn gốc, cơ sở của sự ra đời và tồn tại giai cấp?",
+                options: [
+                    "Chế độ chiếm hữu nô lệ.",
+                    "Chế độ tư hữu.",
+                    "Chế độ người bóc lột người.",
+                    "Chế độ lao động làm thuê."
+                ],
+                ans: 1
+            },
+            {
+                id: 95,
+                q: "Nguyên nhân sâu xa làm xuất hiện và duy trì sự tồn tại của nhà nước là gì?",
+                options: [
+                    "Thế lực siêu nhiên, tiền định.",
+                    "Những mong ước của nhân dân về một xã hội có trật tự, kỷ cương, công bằng...",
+                    "Đấu tranh giai cấp.",
+                    "Sự ra đời và tồn tại chế độ tư hữu."
+                ],
+                ans: 3
+            },
+            {
+                id: 96,
+                q: "Vấn đề cơ bản của mọi cuộc cách mạng xã hội là vấn đề gì?",
+                options: [
+                    "Tiêu diệt giai cấp thống trị.",
+                    "Giành chính quyền.",
+                    "Xây dựng lực lượng vũ trang để cải cách chính quyền.",
+                    "Vận động quần chúng nhân dân tham gia lực lượng vũ trang."
+                ],
+                ans: 1
+            },
+            {
+                id: 97,
+                q: "Nguyên nhân sâu xa của cách mạng xã hội là gì?",
+                options: [
+                    "Mâu thuẫn giữa lực lượng sản xuất mới và quan hệ sản xuất cũ.",
+                    "Mâu thuẫn về quan điểm giữa những lực lượng chính trị khác nhau trong xã hội.",
+                    "Mâu thuẫn giữa giai cấp cách mạng và giai cấp phản cách mạng.",
+                    "Mâu thuẫn giữa các giai cấp, tầng lớp trong xã hội."
+                ],
+                ans: 0
+            },
+            {
+                id: 98,
+                q: "Quan điểm duy vật lịch sử coi “con người là sản phẩm của lịch sử” được hiểu như thế nào?",
+                options: [
+                    "Con người cũng như động vật đều là sản phẩm của lịch sử tự nhiên, vì thế con người và động vật là như nhau.",
+                    "Bản chất của con người đã được quy định bởi các quan hệ ở mỗi thời điểm nhất định, do đó nó không thay đổi.",
+                    "Con người không thể làm chủ vận mạng của mình mà hoàn toàn lệ thuộc vào tính quy định của lịch sử.",
+                    "Bản chất của con người cũng luôn thay đổi là do sự thay đổi của những mối quan hệ và điều kiện lịch sử cụ thể quy định."
+                ],
+                ans: 3
+            },
+            {
+                id: 99,
+                q: "Bổ sung để được một định nghĩa đúng theo chủ nghĩa duy vật lịch sử: “Vĩ nhân là...”.",
+                options: [
+                    "người sinh ra vốn có tư chất thông minh.",
+                    "cá nhân năng lực và phẩm chất kiệt xuất về một lĩnh vực hoạt động nhất định.",
+                    "cá nhân được tập thể bầu ra làm người lãnh đạo phong trào cách mạng.",
+                    "cá nhân có phẩm chất đạo đức tốt, biết hy sinh cho lợi ích của dân tộc, nhân loại."
+                ],
+                ans: 1
+            },
+            {
+                id: 100,
+                q: "Theo chủ nghĩa duy vật lịch sử, lực lượng cơ bản quyết định mọi sự biến đổi mang tính cách mạng xảy ra trong xã hội là ai?",
+                options: [
+                    "Lãnh tụ và các chính đảng.",
+                    "Giai cấp thống trị và cách mạng.",
+                    "Quần chúng nhân dân.",
+                    "Các giai tầng tiến bộ."
+                ],
+                ans: 2
+            }
+        ];
+
+        const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+        const SCOPE_CONFIG = {
+            all: { label: "Tất cả (1–100)", start: 1, end: 100 },
+            p1: { label: "Phần 1 (1–20)", start: 1, end: 20 },
+            p2: { label: "Phần 2 (21–40)", start: 21, end: 40 },
+            p3: { label: "Phần 3 (41–60)", start: 41, end: 60 },
+            p4: { label: "Phần 4 (61–80)", start: 61, end: 80 },
+            p5: { label: "Phần 5 (81–100)", start: 81, end: 100 },
+            wrong: { label: "Ôn câu làm sai", start: null, end: null }
+        };
+
+        const CORRECT_PRAISES = [
+            "Quỳnh Anh của anh giỏi thiasaaa 💖✨"
+        ];
+
+        const WRONG_ENCOURAGEMENTS = [
+            "không sao bé của anh làm lại nhá 🌸🌷"
+        ];
+
+        // Khóa lưu trữ localStorage
+        const STORAGE_KEYS = {
+            HEART_ENABLED: 'triet_mln_heart_effect_v1',
+            CUSTOM_ANSWERS: 'triet_mln_custom_answers_v1',
+            AVATAR_IMAGE: 'triet_mln_avatar_v1'
+        };
+
+        /**
+         * ==========================================================
+         * TRẠNG THÁI ỨNG DỤNG (STATE)
+         * ==========================================================
+         */
+        const state = {
+            scope: 'all',               // 'all' | 'p1'..'p5' | 'wrong'
+            activeQuestions: [],        // Mảng các câu hỏi hiện đang ôn
+            currentIndex: 0,            // Vị trí trong activeQuestions
+            isShuffled: false,          // Mặc định giữ đúng thứ tự 1–100
+            userAnswers: {},            // { questionId: selectedOptionIndex }
+            wrongIdsHistory: new Set(), // Lưu các ID câu làm sai để bật nút "Ôn câu làm sai"
+            customAnswers: {},          // { questionId: customCorrectAnsIndex }
+            heartEffectEnabled: true,   // Mặc định BẬT, đồng bộ localStorage
+            isGridOpen: false,          // Mở / đóng lưới 100 câu
+            isEditOpen: false,          // Mở / đóng hộp sửa đáp án câu hiện tại
+            toastTimer: null
+        };
+
+        /**
+         * ==========================================================
+         * TRUY XUẤT PHẦN TỬ DOM
+         * ==========================================================
+         */
+        const dom = {
+            avatarTriggerBtn: document.getElementById('avatarTriggerBtn'),
+            avatarImg: document.getElementById('avatarImg'),
+            avatarFallback: document.getElementById('avatarFallback'),
+            avatarFileInput: document.getElementById('avatarFileInput'),
+
+            heartToggleBtn: document.getElementById('heartToggleBtn'),
+            heartToggleKnob: document.getElementById('heartToggleKnob'),
+            heartStatusText: document.getElementById('heartStatusText'),
+            heartEffectsLayer: document.getElementById('heartEffectsLayer'),
+
+            scopeButtons: document.querySelectorAll('.scope-btn'),
+            wrongOnlyBtn: document.getElementById('wrongOnlyBtn'),
+            wrongOnlyBtnText: document.getElementById('wrongOnlyBtnText'),
+
+            shuffleBtn: document.getElementById('shuffleBtn'),
+            shuffleBtnText: document.getElementById('shuffleBtnText'),
+            toggleGridBtn: document.getElementById('toggleGridBtn'),
+            toggleGridText: document.getElementById('toggleGridText'),
+
+            correctBadge: document.getElementById('correctBadge'),
+            wrongBadge: document.getElementById('wrongBadge'),
+            answeredBadge: document.getElementById('answeredBadge'),
+            progressPercentText: document.getElementById('progressPercentText'),
+            progressBar: document.getElementById('progressBar'),
+
+            questionGridPanel: document.getElementById('questionGridPanel'),
+            gridPanelTitle: document.getElementById('gridPanelTitle'),
+            questionGridList: document.getElementById('questionGridList'),
+
+            quizSection: document.getElementById('quizSection'),
+            questionPositionPill: document.getElementById('questionPositionPill'),
+            questionOriginalIdPill: document.getElementById('questionOriginalIdPill'),
+            editedBadge: document.getElementById('editedBadge'),
+            editAnswerToggleBtn: document.getElementById('editAnswerToggleBtn'),
+            editAnswerPanel: document.getElementById('editAnswerPanel'),
+            editQuestionLabel: document.getElementById('editQuestionLabel'),
+            editOptionBtns: document.querySelectorAll('.edit-ans-btn'),
+            resetThisAnswerBtn: document.getElementById('resetThisAnswerBtn'),
+            resetAllAnswersBtn: document.getElementById('resetAllAnswersBtn'),
+
+            questionContainer: document.getElementById('questionContainer'),
+            questionText: document.getElementById('questionText'),
+            optionsList: document.getElementById('optionsList'),
+            feedbackBox: document.getElementById('feedbackBox'),
+            feedbackIcon: document.getElementById('feedbackIcon'),
+            feedbackTitle: document.getElementById('feedbackTitle'),
+            feedbackSubtext: document.getElementById('feedbackSubtext'),
+
+            prevBtn: document.getElementById('prevBtn'),
+            nextBtn: document.getElementById('nextBtn'),
+            nextBtnLabel: document.getElementById('nextBtnLabel'),
+            nextBtnArrow: document.getElementById('nextBtnArrow'),
+            finishEarlyBtn: document.getElementById('finishEarlyBtn'),
+
+            resultSection: document.getElementById('resultSection'),
+            resultBadgeIcon: document.getElementById('resultBadgeIcon'),
+            resultScopeLabel: document.getElementById('resultScopeLabel'),
+            resultRankTitle: document.getElementById('resultRankTitle'),
+            resultMessage: document.getElementById('resultMessage'),
+            resultScoreText: document.getElementById('resultScoreText'),
+            resultPercentText: document.getElementById('resultPercentText'),
+            resultCorrectText: document.getElementById('resultCorrectText'),
+            resultWrongText: document.getElementById('resultWrongText'),
+            retryWrongBtn: document.getElementById('retryWrongBtn'),
+            retryWrongBtnText: document.getElementById('retryWrongBtnText'),
+            retryScopeBtn: document.getElementById('retryScopeBtn'),
+            reviewScopeBtn: document.getElementById('reviewScopeBtn'),
+
+            toastContainer: document.getElementById('toastContainer'),
+            toastText: document.getElementById('toastText'),
+
+            confirmResetModal: document.getElementById('confirmResetModal'),
+            cancelResetAllBtn: document.getElementById('cancelResetAllBtn'),
+            confirmResetAllBtn: document.getElementById('confirmResetAllBtn')
+        };
+
+        /**
+         * ==========================================================
+         * ĐỌC & GHI LOCALSTORAGE AN TOÀN
+         * ==========================================================
+         */
+        function loadSavedPreferences() {
+            try {
+                const savedHeart = localStorage.getItem(STORAGE_KEYS.HEART_ENABLED);
+                if (savedHeart !== null) {
+                    state.heartEffectEnabled = savedHeart === 'true';
+                } else {
+                    state.heartEffectEnabled = true;
+                }
+
+                const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_ANSWERS);
+                if (savedCustom) {
+                    const parsed = JSON.parse(savedCustom);
+                    if (parsed && typeof parsed === 'object') {
+                        state.customAnswers = parsed;
+                    }
+                }
+            } catch (err) {
+                console.warn('Không thể đọc dữ liệu từ localStorage:', err);
+            }
+        }
+
+        function saveHeartPreference() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.HEART_ENABLED, String(state.heartEffectEnabled));
+            } catch (err) {
+                console.warn('Không thể lưu trạng thái trái tim:', err);
+            }
+        }
+
+        function saveCustomAnswers() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CUSTOM_ANSWERS, JSON.stringify(state.customAnswers));
+            } catch (err) {
+                console.warn('Không thể lưu đáp án tùy chỉnh:', err);
+            }
+        }
+
+        /**
+         * ==========================================================
+         * QUẢN LÝ ẢNH ĐẠI DIỆN (TỰ TẢI 1000430659.jpg HOẶC CHỌN TỪ MÁY)
+         * ==========================================================
+         */
+        function showAvatarImage() {
+            dom.avatarImg.classList.remove('hidden');
+            dom.avatarFallback.classList.add('hidden');
+        }
+
+        function showAvatarFallback() {
+            dom.avatarImg.classList.add('hidden');
+            dom.avatarFallback.classList.remove('hidden');
+        }
+
+        function loadSavedAvatar() {
+            dom.avatarImg.onload = showAvatarImage;
+            dom.avatarImg.onerror = showAvatarFallback;
+
+            try {
+                const savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR_IMAGE);
+                if (savedAvatar) {
+                    dom.avatarImg.src = savedAvatar;
+                    return;
+                }
+            } catch (err) {
+                console.warn('Không thể đọc ảnh đại diện từ localStorage:', err);
+            }
+
+            // Mặc định trỏ tới file ảnh cùng thư mục nếu người dùng lưu file HTML về máy
+            dom.avatarImg.src = '1000430659.jpg';
+        }
+
+        function handleAvatarFileChange(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Bé chọn giúp anh một file hình ảnh nhé! 🌸');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        // Tự động cắt vuông ở giữa ảnh để loại bỏ viền đen trên/dưới (như ảnh chụp màn hình) và tối ưu dung lượng lưu
+                        const canvas = document.createElement('canvas');
+                        const targetSize = 256;
+                        canvas.width = targetSize;
+                        canvas.height = targetSize;
+                        const ctx = canvas.getContext('2d');
+
+                        const minSide = Math.min(img.width, img.height);
+                        const sx = (img.width - minSide) / 2;
+                        const sy = (img.height - minSide) / 2;
+
+                        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetSize, targetSize);
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+
+                        dom.avatarImg.src = compressedDataUrl;
+                        showAvatarImage();
+
+                        try {
+                            localStorage.setItem(STORAGE_KEYS.AVATAR_IMAGE, compressedDataUrl);
+                        } catch (storageErr) {
+                            console.warn('Không thể lưu ảnh vào localStorage:', storageErr);
+                        }
+                        showToast('Đã cập nhật ảnh đại diện siêu xinh! 💖');
+                    } catch (err) {
+                        console.error('Lỗi xử lý ảnh đại diện:', err);
+                        showToast('Có chút lỗi khi xử lý ảnh, thử lại giúp anh nhé! 🌸');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        /**
+         * Lấy đáp án đúng hiệu lực của câu hỏi (ưu tiên đáp án đã chỉnh sửa nếu có)
+         */
+        function getCorrectAnswer(questionObj) {
+            if (Object.prototype.hasOwnProperty.call(state.customAnswers, questionObj.id)) {
+                return state.customAnswers[questionObj.id];
+            }
+            return questionObj.ans;
+        }
+
+        function isQuestionCustomized(questionId) {
+            return Object.prototype.hasOwnProperty.call(state.customAnswers, questionId);
+        }
+
+        /**
+         * ==========================================================
+         * HIỂN THỊ THÔNG BÁO TOAST
+         * ==========================================================
+         */
+        function showToast(msg) {
+            try {
+                if (state.toastTimer) clearTimeout(state.toastTimer);
+                dom.toastText.textContent = msg;
+                dom.toastContainer.classList.remove('opacity-0', 'translate-y-4');
+                dom.toastContainer.classList.add('opacity-100', 'translate-y-0');
+
+                state.toastTimer = setTimeout(() => {
+                    dom.toastContainer.classList.remove('opacity-100', 'translate-y-0');
+                    dom.toastContainer.classList.add('opacity-0', 'translate-y-4');
+                }, 2200);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        /**
+         * ==========================================================
+         * HIỆU ỨNG TRÁI TIM BẬT / TẮT
+         * ==========================================================
+         */
+        function clearHeartEffects() {
+            dom.heartEffectsLayer.innerHTML = '';
+        }
+
+        function applyHeartToggleUI() {
+            const isOn = state.heartEffectEnabled;
+            dom.heartToggleBtn.setAttribute('aria-checked', String(isOn));
+
+            if (isOn) {
+                dom.heartToggleBtn.classList.remove('bg-gray-200');
+                dom.heartToggleBtn.classList.add('bg-gradient-to-r', 'from-blush-400', 'to-blush-500');
+                dom.heartToggleKnob.classList.remove('translate-x-0');
+                dom.heartToggleKnob.classList.add('translate-x-6');
+                dom.heartToggleKnob.textContent = '💗';
+                dom.heartStatusText.textContent = 'Đang bật';
+                dom.heartStatusText.classList.remove('text-gray-400');
+                dom.heartStatusText.classList.add('text-blush-500');
+            } else {
+                dom.heartToggleBtn.classList.remove('bg-gradient-to-r', 'from-blush-400', 'to-blush-500');
+                dom.heartToggleBtn.classList.add('bg-gray-200');
+                dom.heartToggleKnob.classList.remove('translate-x-6');
+                dom.heartToggleKnob.classList.add('translate-x-0');
+                dom.heartToggleKnob.textContent = '🤍';
+                dom.heartStatusText.textContent = 'Đang tắt';
+                dom.heartStatusText.classList.remove('text-blush-500');
+                dom.heartStatusText.classList.add('text-gray-400');
+                clearHeartEffects();
+            }
+        }
+
+        function toggleHeartEffect() {
+            state.heartEffectEnabled = !state.heartEffectEnabled;
+            saveHeartPreference();
+            applyHeartToggleUI();
+            showToast(state.heartEffectEnabled ? 'Đã bật hiệu ứng trái tim 💖' : 'Đã tắt hiệu ứng trái tim 🤍');
+        }
+
+        function triggerHeartCelebration() {
+            if (!state.heartEffectEnabled) return;
+
+            try {
+                // 1. Trái tim lớn nảy lên ở giữa màn hình
+                const bigHeartWrapper = document.createElement('div');
+                bigHeartWrapper.className = 'big-heart-pop';
+                const gradId = 'bigHeartGrad_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                bigHeartWrapper.innerHTML = `
+                    <div class="relative flex items-center justify-center">
+                        <svg width="114" height="114" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="${gradId}" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FF9EBB"/>
+                                    <stop offset="55%" stop-color="#FB6F92"/>
+                                    <stop offset="100%" stop-color="#F43F5E"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M60 104C60 104 14 75.5 14 42.5C14 26.8 26.5 15 41.2 15C50.2 15 56.6 19.6 60 25.4C63.4 19.6 69.8 15 78.8 15C93.5 15 106 26.8 106 42.5C106 75.5 60 104 60 104Z" fill="url(#${gradId})" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M32 34C32 28.5 36.5 24 42 24" stroke="rgba(255,255,255,0.78)" stroke-width="4.5" stroke-linecap="round"/>
+                            <circle cx="48" cy="24.5" r="2.2" fill="rgba(255,255,255,0.88)"/>
+                        </svg>
+                        <span class="absolute -top-2 -right-2 text-2xl animate-pulse">✨</span>
+                        <span class="absolute -bottom-1 -left-3 text-xl animate-pulse">🌸</span>
+                    </div>
+                `;
+                dom.heartEffectsLayer.appendChild(bigHeartWrapper);
+                setTimeout(() => bigHeartWrapper.remove(), 1400);
+
+                // 2. Chùm trái tim pastel bay bồng bềnh
+                const pastelColors = ['#FF8FAB', '#FB6F92', '#FF6B8B', '#C8B6FF', '#FFB3C6', '#FFA6C1'];
+                const count = 20;
+
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'floating-heart';
+
+                    const size = Math.floor(Math.random() * 19) + 18;
+                    const leftPos = Math.random() * 88 + 6;
+                    const color = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+                    const duration = (Math.random() * 1.3 + 1.85).toFixed(2) + 's';
+                    const delay = (Math.random() * 0.42).toFixed(2) + 's';
+
+                    el.style.left = `${leftPos}vw`;
+                    el.style.setProperty('--duration', duration);
+                    el.style.setProperty('--delay', delay);
+                    el.style.setProperty('--sway-1', `${Math.round(Math.random() * 48 - 24)}px`);
+                    el.style.setProperty('--sway-2', `${Math.round(Math.random() * 68 - 34)}px`);
+                    el.style.setProperty('--sway-3', `${Math.round(Math.random() * 56 - 28)}px`);
+                    el.style.setProperty('--rot-1', `${Math.round(Math.random() * 24 - 12)}deg`);
+                    el.style.setProperty('--rot-2', `${Math.round(Math.random() * 34 - 17)}deg`);
+                    el.style.setProperty('--rot-3', `${Math.round(Math.random() * 40 - 20)}deg`);
+
+                    el.innerHTML = `
+                        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 3px 6px rgba(251,111,146,0.28));">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    `;
+
+                    dom.heartEffectsLayer.appendChild(el);
+                    const removeAfter = (parseFloat(duration) + parseFloat(delay)) * 1000 + 150;
+                    setTimeout(() => el.remove(), removeAfter);
+                }
+            } catch (err) {
+                console.error('Lỗi hiệu ứng trái tim:', err);
+            }
+        }
+
+        /**
+         * ==========================================================
+         * QUẢN LÝ PHẠM VI ÔN TẬP & TRỘN CÂU HỎI
+         * ==========================================================
+         */
+        function getQuestionsByScope(scopeKey) {
+            if (scopeKey === 'wrong') {
+                const wrongIds = Array.from(state.wrongIdsHistory).sort((a, b) => a - b);
+                return DEFAULT_QUESTIONS.filter(item => wrongIds.includes(item.id));
+            }
+            const cfg = SCOPE_CONFIG[scopeKey] || SCOPE_CONFIG.all;
+            return DEFAULT_QUESTIONS.filter(item => item.id >= cfg.start && item.id <= cfg.end);
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function setScope(scopeKey, clearWrongAnswersForRetry = false) {
+            if (scopeKey === 'wrong') {
+                const wrongList = getQuestionsByScope('wrong');
+                if (wrongList.length === 0) {
+                    showToast('Tuyệt quá! Hiện không có câu nào làm sai 🎉');
+                    return;
+                }
+                if (clearWrongAnswersForRetry) {
+                    wrongList.forEach(item => {
+                        delete state.userAnswers[item.id];
+                    });
+                }
+                state.scope = 'wrong';
+                state.isShuffled = false;
+                state.activeQuestions = wrongList;
+            } else {
+                state.scope = scopeKey;
+                state.isShuffled = false;
+                state.activeQuestions = getQuestionsByScope(scopeKey);
+            }
+
+            state.currentIndex = 0;
+            state.isEditOpen = false;
+            dom.editAnswerPanel.classList.add('hidden');
+            dom.resultSection.classList.add('hidden');
+            dom.quizSection.classList.remove('hidden');
+
+            updateScopeButtonsUI();
+            updateShuffleBtnUI();
+            renderCurrentQuestion();
+        }
+
+        function updateScopeButtonsUI() {
+            dom.scopeButtons.forEach(btn => {
+                const key = btn.getAttribute('data-scope');
+                const isActive = key === state.scope;
+                if (isActive) {
+                    btn.className = 'scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-blush-500 bg-gradient-to-r from-blush-400 to-blush-500 text-white shadow-pastel-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-blush-200 bg-blush-50/80 hover:bg-blush-100 text-[#6F495B] transition-all cursor-pointer';
+                }
+            });
+
+            // Cập nhật nút Ôn câu làm sai (chỉ hiện khi có ít nhất 1 câu sai)
+            const wrongCount = state.wrongIdsHistory.size;
+            if (wrongCount > 0) {
+                dom.wrongOnlyBtn.classList.remove('hidden');
+                dom.wrongOnlyBtnText.textContent = `Ôn câu làm sai (${wrongCount})`;
+                if (state.scope === 'wrong') {
+                    dom.wrongOnlyBtn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-coral-500 bg-coral-500 text-white shadow-pastel-sm transition-all cursor-pointer inline-flex items-center gap-1';
+                } else {
+                    dom.wrongOnlyBtn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border border-coral-300 bg-coral-50 hover:bg-coral-100 text-coral-600 transition-all cursor-pointer inline-flex items-center gap-1';
+                }
+            } else {
+                dom.wrongOnlyBtn.classList.add('hidden');
+            }
+        }
+
+        function updateShuffleBtnUI() {
+            if (state.isShuffled) {
+                dom.shuffleBtnText.textContent = 'Đang trộn (Trộn lại)';
+                dom.shuffleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-lavender-400 hover:bg-lavender-600 active:scale-95 text-white border border-lavender-400 transition-all cursor-pointer shadow-pastel-sm';
+            } else {
+                dom.shuffleBtnText.textContent = 'Trộn câu hỏi';
+                dom.shuffleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-lavender-100 hover:bg-lavender-200 active:scale-95 text-lavender-600 border border-lavender-200 transition-all cursor-pointer';
+            }
+        }
+
+        function handleShuffleQuestions() {
+            if (state.activeQuestions.length <= 1) {
+                showToast('Phạm vi hiện tại chỉ có 1 câu hỏi nè! 🌸');
+                return;
+            }
+            state.activeQuestions = shuffleArray(state.activeQuestions);
+            state.isShuffled = true;
+            state.currentIndex = 0;
+            state.isEditOpen = false;
+            dom.editAnswerPanel.classList.add('hidden');
+            dom.resultSection.classList.add('hidden');
+            dom.quizSection.classList.remove('hidden');
+
+            updateShuffleBtnUI();
+            renderCurrentQuestion();
+            showToast('Đã trộn ngẫu nhiên thứ tự câu hỏi! 🎲');
+        }
+
+        /**
+         * ==========================================================
+         * TÍNH TOÁN THỐNG KÊ & CẬP NHẬT THANH TIẾN ĐỘ
+         * ==========================================================
+         */
+        function getScopeStats() {
+            const total = state.activeQuestions.length;
+            let answered = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            state.activeQuestions.forEach(item => {
+                const picked = state.userAnswers[item.id];
+                if (picked !== undefined) {
+                    answered++;
+                    if (picked === getCorrectAnswer(item)) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            return { total, answered, correct, wrong };
+        }
+
+        function syncWrongHistory() {
+            // Đồng bộ danh sách câu làm sai dựa trên toàn bộ bài đã chọn và đáp án hiện hành
+            DEFAULT_QUESTIONS.forEach(item => {
+                const picked = state.userAnswers[item.id];
+                if (picked !== undefined) {
+                    if (picked === getCorrectAnswer(item)) {
+                        state.wrongIdsHistory.delete(item.id);
+                    } else {
+                        state.wrongIdsHistory.add(item.id);
+                    }
+                }
+            });
+        }
+
+        function updateProgressUI() {
+            const { total, answered, correct, wrong } = getScopeStats();
+            const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            dom.correctBadge.textContent = `✅ Đúng: ${correct}`;
+            dom.wrongBadge.textContent = `🌷 Sai: ${wrong}`;
+            dom.answeredBadge.textContent = `📝 Đã làm: ${answered} / ${total}`;
+            dom.progressPercentText.textContent = `${percent}%`;
+            dom.progressBar.style.width = `${percent}%`;
+
+            updateScopeButtonsUI();
+        }
+
+        /**
+         * ==========================================================
+         * BẢNG ĐIỀU HƯỚNG DẠNG LƯỚI (MỞ / ĐÓNG)
+         * ==========================================================
+         */
+        function toggleGridPanel() {
+            state.isGridOpen = !state.isGridOpen;
+            if (state.isGridOpen) {
+                dom.questionGridPanel.classList.remove('hidden');
+                dom.toggleGridText.textContent = 'Đóng bảng câu hỏi';
+                renderQuestionGrid();
+            } else {
+                dom.questionGridPanel.classList.add('hidden');
+                dom.toggleGridText.textContent = 'Mở bảng câu hỏi';
+            }
+        }
+
+        function renderQuestionGrid() {
+            if (!state.isGridOpen) return;
+
+            const total = state.activeQuestions.length;
+            const scopeName = SCOPE_CONFIG[state.scope]?.label || 'Ôn tập';
+            dom.gridPanelTitle.textContent = `Bảng điều hướng nhanh — ${scopeName} (${total} câu)`;
+            dom.questionGridList.innerHTML = '';
+
+            state.activeQuestions.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const picked = state.userAnswers[item.id];
+                const isCurrent = idx === state.currentIndex;
+                const correctAns = getCorrectAnswer(item);
+
+                let cls = 'h-9 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center relative ';
+
+                if (picked === undefined) {
+                    cls += isCurrent
+                        ? 'bg-blush-500 text-white border-blush-600 scale-105 shadow-pastel-sm ring-2 ring-blush-300'
+                        : 'bg-blush-50/80 text-[#734C5E] border-blush-200 hover:bg-blush-100';
+                } else if (picked === correctAns) {
+                    cls += isCurrent
+                        ? 'bg-mint-500 text-white border-mint-600 scale-105 ring-2 ring-blush-400'
+                        : 'bg-mint-100 text-mint-600 border-mint-200 hover:bg-mint-200';
+                } else {
+                    cls += isCurrent
+                        ? 'bg-coral-500 text-white border-coral-600 scale-105 ring-2 ring-blush-400'
+                        : 'bg-coral-100 text-coral-600 border-coral-300 hover:bg-coral-200';
+                }
+
+                btn.className = cls;
+                btn.textContent = item.id;
+                btn.title = `Câu ${item.id}`;
+
+                if (isQuestionCustomized(item.id)) {
+                    const dot = document.createElement('span');
+                    dot.className = 'absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-400';
+                    btn.appendChild(dot);
+                }
+
+                btn.addEventListener('click', () => {
+                    state.currentIndex = idx;
+                    dom.resultSection.classList.add('hidden');
+                    dom.quizSection.classList.remove('hidden');
+                    renderCurrentQuestion();
+                });
+
+                dom.questionGridList.appendChild(btn);
+            });
+        }
+
+        /**
+         * ==========================================================
+         * RENDER CÂU HỎI HIỆN TẠI & 4 ĐÁP ÁN
+         * ==========================================================
+         */
+        function renderEditAnswerPanelUI(questionObj) {
+            const currentAns = getCorrectAnswer(questionObj);
+            dom.editQuestionLabel.textContent = `Câu ${questionObj.id}`;
+
+            dom.editOptionBtns.forEach(btn => {
+                const val = Number(btn.getAttribute('data-ans'));
+                if (val === currentAns) {
+                    btn.className = 'edit-ans-btn w-9 h-9 rounded-xl font-heading font-bold text-sm border-2 border-mint-500 bg-mint-500 text-white shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'edit-ans-btn w-9 h-9 rounded-xl font-heading font-bold text-sm border-2 border-blush-200 bg-white hover:bg-blush-50 text-[#664153] transition-all cursor-pointer';
+                }
+            });
+
+            if (isQuestionCustomized(questionObj.id)) {
+                dom.editedBadge.classList.remove('hidden');
+                dom.resetThisAnswerBtn.classList.remove('opacity-50');
+            } else {
+                dom.editedBadge.classList.add('hidden');
+                dom.resetThisAnswerBtn.classList.add('opacity-50');
+            }
+        }
+
+        function renderCurrentQuestion(animateWrongShake = false) {
+            try {
+                if (state.activeQuestions.length === 0) return;
+
+                const qObj = state.activeQuestions[state.currentIndex];
+                const total = state.activeQuestions.length;
+                const picked = state.userAnswers[qObj.id];
+                const hasAnswered = picked !== undefined;
+                const correctIdx = getCorrectAnswer(qObj);
+
+                dom.questionPositionPill.textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+                dom.questionOriginalIdPill.textContent = `📌 Câu số ${qObj.id} (file gốc)`;
+                dom.questionText.textContent = `${qObj.id}. ${qObj.q}`;
+
+                renderEditAnswerPanelUI(qObj);
+
+                // Hiệu ứng chuyển câu mượt
+                dom.questionContainer.classList.remove('animate-fade-up');
+                void dom.questionContainer.offsetWidth;
+                dom.questionContainer.classList.add('animate-fade-up');
+
+                // Render 4 phương án A, B, C, D
+                dom.optionsList.innerHTML = '';
+
+                qObj.options.forEach((optText, idx) => {
+                    const isSelected = picked === idx;
+                    const isCorrect = idx === correctIdx;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = hasAnswered;
+
+                    let cardCls = 'group w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start sm:items-center gap-3 transition-all duration-200 ';
+                    let letterCls = 'w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-heading font-bold text-sm flex items-center justify-center shrink-0 transition-colors ';
+                    let statusBadge = '';
+
+                    if (!hasAnswered) {
+                        cardCls += 'bg-white border-blush-100 hover:border-blush-400 hover:bg-blush-50/70 hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer shadow-xs';
+                        letterCls += 'bg-blush-100 text-blush-600 group-hover:bg-blush-400 group-hover:text-white';
+                    } else if (isCorrect) {
+                        cardCls += 'bg-mint-50 border-mint-500 text-mint-600 shadow-xs cursor-default';
+                        letterCls += 'bg-mint-500 text-white';
+                        statusBadge = '<span class="ml-auto text-lg shrink-0" aria-label="Đáp án đúng">✅</span>';
+                    } else if (isSelected && !isCorrect) {
+                        cardCls += 'bg-coral-50 border-coral-500 text-coral-600 cursor-default';
+                        if (animateWrongShake) cardCls += ' animate-gentle-shake';
+                        letterCls += 'bg-coral-500 text-white';
+                        statusBadge = '<span class="ml-auto text-lg shrink-0" aria-label="Đáp án chọn sai">🌷</span>';
+                    } else {
+                        cardCls += 'bg-white/60 border-blush-100/70 text-gray-400 opacity-75 cursor-default';
+                        letterCls += 'bg-gray-100 text-gray-400';
+                    }
+
+                    btn.className = cardCls;
+                    btn.innerHTML = `
+                        <span class="${letterCls}">${OPTION_LETTERS[idx]}</span>
+                        <span class="font-semibold text-sm sm:text-base leading-snug flex-1 pt-0.5 sm:pt-0">${optText}</span>
+                        ${statusBadge}
+                    `;
+
+                    if (!hasAnswered) {
+                        btn.addEventListener('click', () => handleSelectOption(idx));
+                    }
+
+                    dom.optionsList.appendChild(btn);
+                });
+
+                // Hộp phản hồi ngay sau khi chọn
+                if (hasAnswered) {
+                    const isRight = picked === correctIdx;
+                    dom.feedbackBox.classList.remove(
+                        'hidden',
+                        'bg-mint-50', 'border-mint-200',
+                        'bg-coral-50', 'border-coral-300'
+                    );
+
+                    if (isRight) {
+                        dom.feedbackBox.classList.add('bg-mint-50', 'border-mint-200');
+                        dom.feedbackIcon.className = 'w-10 h-10 rounded-full bg-mint-200/75 flex items-center justify-center text-xl shrink-0';
+                        dom.feedbackIcon.textContent = '💖';
+                        dom.feedbackTitle.className = 'font-heading font-bold text-sm sm:text-base text-mint-600';
+                        dom.feedbackTitle.textContent = CORRECT_PRAISES[0];
+                        dom.feedbackSubtext.className = 'text-xs sm:text-sm mt-0.5 font-semibold text-[#2A6350]';
+                        dom.feedbackSubtext.textContent = `Đáp án chính xác là ${OPTION_LETTERS[correctIdx]}.`;
+                    } else {
+                        dom.feedbackBox.classList.add('bg-coral-50', 'border-coral-300');
+                        dom.feedbackIcon.className = 'w-10 h-10 rounded-full bg-coral-100 flex items-center justify-center text-xl shrink-0';
+                        dom.feedbackIcon.textContent = '🌸';
+                        dom.feedbackTitle.className = 'font-heading font-bold text-sm sm:text-base text-coral-600';
+                        dom.feedbackTitle.textContent = WRONG_ENCOURAGEMENTS[0];
+                        dom.feedbackSubtext.className = 'text-xs sm:text-sm mt-0.5 font-semibold text-[#873446]';
+                        dom.feedbackSubtext.textContent = `Đáp án đúng là ${OPTION_LETTERS[correctIdx]}: ${qObj.options[correctIdx]}`;
+                    }
+                } else {
+                    dom.feedbackBox.classList.add('hidden');
+                }
+
+                // Cập nhật nút điều hướng
+                dom.prevBtn.disabled = state.currentIndex === 0;
+                const isLast = state.currentIndex === total - 1;
+                if (isLast) {
+                    dom.nextBtnLabel.textContent = 'Xem kết quả';
+                    dom.nextBtnArrow.textContent = '🎉';
+                } else {
+                    dom.nextBtnLabel.textContent = 'Câu tiếp';
+                    dom.nextBtnArrow.textContent = '→';
+                }
+
+                updateProgressUI();
+                renderQuestionGrid();
+            } catch (err) {
+                console.error('Lỗi hiển thị câu hỏi:', err);
+            }
+        }
+
+        /**
+         * ==========================================================
+         * XỬ LÝ CHỌN ĐÁP ÁN
+         * ==========================================================
+         */
+        function handleSelectOption(optionIdx) {
+            const qObj = state.activeQuestions[state.currentIndex];
+            if (state.userAnswers[qObj.id] !== undefined) return;
+
+            state.userAnswers[qObj.id] = optionIdx;
+            const isRight = optionIdx === getCorrectAnswer(qObj);
+
+            if (isRight) {
+                state.wrongIdsHistory.delete(qObj.id);
+                triggerHeartCelebration();
+            } else {
+                state.wrongIdsHistory.add(qObj.id);
+            }
+
+            renderCurrentQuestion(!isRight);
+        }
+
+        /**
+         * ==========================================================
+         * TÍNH NĂNG SỬA ĐÁP ÁN CÂU NÀY & KHÔI PHỤC MẶC ĐỊNH
+         * ==========================================================
+         */
+        function handleEditCurrentAnswer(newAnsIdx) {
+            const qObj = state.activeQuestions[state.currentIndex];
+            if (!qObj) return;
+
+            if (newAnsIdx === qObj.ans) {
+                delete state.customAnswers[qObj.id];
+            } else {
+                state.customAnswers[qObj.id] = newAnsIdx;
+            }
+            saveCustomAnswers();
+            syncWrongHistory();
+            renderCurrentQuestion();
+            showToast(`Đã cập nhật đáp án đúng Câu ${qObj.id} thành ${OPTION_LETTERS[newAnsIdx]} ✏️`);
+        }
+
+        function handleResetCurrentAnswer() {
+            const qObj = state.activeQuestions[state.currentIndex];
+            if (!qObj) return;
+
+            if (!isQuestionCustomized(qObj.id)) {
+                showToast(`Câu ${qObj.id} đang dùng đáp án mặc định rồi nè! 🌸`);
+                return;
+            }
+
+            delete state.customAnswers[qObj.id];
+            saveCustomAnswers();
+            syncWrongHistory();
+            renderCurrentQuestion();
+            showToast(`Đã khôi phục đáp án mặc định Câu ${qObj.id} (${OPTION_LETTERS[qObj.ans]}) ✨`);
+        }
+
+        function handleResetAllCustomAnswers() {
+            state.customAnswers = {};
+            saveCustomAnswers();
+            syncWrongHistory();
+            dom.confirmResetModal.classList.add('hidden');
+            renderCurrentQuestion();
+            showToast('Đã khôi phục toàn bộ đáp án mặc định ban đầu! 🎀');
+        }
+
+        /**
+         * ==========================================================
+         * MÀN HÌNH TỔNG KẾT ĐIỂM SỐ
+         * ==========================================================
+         */
+        function showResultScreen() {
+            const { total, answered, correct, wrong } = getScopeStats();
+            const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const scopeName = SCOPE_CONFIG[state.scope]?.label || 'Ôn tập';
+
+            let icon = '🌱';
+            let rank = 'Bé Quỳnh Anh chăm chỉ 🌱';
+            let message = 'Không sao bé của anh làm lại nhá! Bấm "Làm lại các câu sai" để ôn kỹ lại là điểm tăng vèo vèo ngay! 🌸💖';
+
+            if (percent === 100 && answered === total) {
+                icon = '👑';
+                rank = 'Quỳnh Anh của anh giỏi thiasaaa 👑';
+                message = 'Tuyệt đối 100% luôn! Bé của anh nắm chắc bài quá trời, sẵn sàng đi thi giành điểm A+ rồi đó! ✨💖';
+            } else if (percent >= 85) {
+                icon = '🎀';
+                rank = 'Công chúa Pastel xuất sắc 🎀';
+                message = 'Quỳnh Anh của anh giỏi thiasaaa! Chỉ còn vài câu nhỏ nữa thôi là chạm mốc tuyệt đối rồi nè! 🌸✨';
+            } else if (percent >= 65) {
+                icon = '🐝';
+                rank = 'Bé ong vàng chăm học 🐝';
+                message = 'Làm khá tốt rồi đó Quỳnh Anh ơi! Xem lại các câu còn nhầm để tự tin 100% vào phòng thi nhé! 🌷';
+            } else if (answered < total) {
+                icon = '💌';
+                rank = 'Bé chưa làm hết câu nè 💌';
+                message = `Quỳnh Anh đã trả lời ${answered}/${total} câu (đúng ${correct} câu). Xem lại để làm tiếp những câu còn bỏ trống nhé! 💖`;
+            }
+
+            dom.resultBadgeIcon.textContent = icon;
+            dom.resultScopeLabel.textContent = `Tổng kết: ${scopeName}`;
+            dom.resultRankTitle.textContent = rank;
+            dom.resultMessage.textContent = message;
+            dom.resultScoreText.textContent = `${correct}/${total}`;
+            dom.resultPercentText.textContent = `${percent}%`;
+            dom.resultCorrectText.textContent = `${correct}`;
+            dom.resultWrongText.textContent = `${wrong}`;
+
+            // Kiểm tra số câu sai trong phạm vi hiện tại để hiện nút "Làm lại các câu sai"
+            const wrongInScope = state.activeQuestions.filter(item => {
+                const picked = state.userAnswers[item.id];
+                return picked !== undefined && picked !== getCorrectAnswer(item);
+            });
+
+            if (wrongInScope.length > 0) {
+                dom.retryWrongBtn.classList.remove('hidden');
+                dom.retryWrongBtnText.textContent = `Làm lại các câu sai (${wrongInScope.length})`;
+            } else {
+                dom.retryWrongBtn.classList.add('hidden');
+            }
+
+            dom.quizSection.classList.add('hidden');
+            dom.resultSection.classList.remove('hidden');
+
+            if (percent >= 80 && state.heartEffectEnabled) {
+                triggerHeartCelebration();
+            }
+        }
+
+        function retryCurrentScope() {
+            state.activeQuestions.forEach(item => {
+                delete state.userAnswers[item.id];
+            });
+            state.currentIndex = 0;
+            dom.resultSection.classList.add('hidden');
+            dom.quizSection.classList.remove('hidden');
+            renderCurrentQuestion();
+            showToast('Bắt đầu làm lại bộ câu hỏi này nhé! 🌸');
+        }
+
+        function retryWrongInScope() {
+            const wrongInScope = state.activeQuestions.filter(item => {
+                const picked = state.userAnswers[item.id];
+                return picked !== undefined && picked !== getCorrectAnswer(item);
+            });
+
+            if (wrongInScope.length === 0) {
+                showToast('Không có câu nào sai trong bộ này! 🎉');
+                return;
+            }
+
+            wrongInScope.forEach(item => {
+                state.wrongIdsHistory.add(item.id);
+                delete state.userAnswers[item.id];
+            });
+
+            state.scope = 'wrong';
+            state.isShuffled = false;
+            state.activeQuestions = wrongInScope;
+            state.currentIndex = 0;
+            dom.resultSection.classList.add('hidden');
+            dom.quizSection.classList.remove('hidden');
+            updateScopeButtonsUI();
+            updateShuffleBtnUI();
+            renderCurrentQuestion();
+            showToast(`Cùng chinh phục lại ${wrongInScope.length} câu làm sai nào! 🌷`);
+        }
+
+        /**
+         * ==========================================================
+         * GẮN SỰ KIỆN TƯƠNG TÁC & PHÍM TẮT MŨI TÊN
+         * ==========================================================
+         */
+        dom.avatarTriggerBtn.addEventListener('click', () => {
+            dom.avatarFileInput.click();
+        });
+        dom.avatarFileInput.addEventListener('change', handleAvatarFileChange);
+
+        dom.heartToggleBtn.addEventListener('click', toggleHeartEffect);
+        dom.shuffleBtn.addEventListener('click', handleShuffleQuestions);
+        dom.toggleGridBtn.addEventListener('click', toggleGridPanel);
+
+        dom.scopeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-scope');
+                setScope(key);
+            });
+        });
+
+        dom.wrongOnlyBtn.addEventListener('click', () => {
+            setScope('wrong', true);
+            showToast('Đang ôn tập lại các câu làm sai 🌷');
+        });
+
+        dom.editAnswerToggleBtn.addEventListener('click', () => {
+            state.isEditOpen = !state.isEditOpen;
+            if (state.isEditOpen) {
+                dom.editAnswerPanel.classList.remove('hidden');
+            } else {
+                dom.editAnswerPanel.classList.add('hidden');
+            }
+        });
+
+        dom.editOptionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = Number(btn.getAttribute('data-ans'));
+                handleEditCurrentAnswer(val);
+            });
+        });
+
+        dom.resetThisAnswerBtn.addEventListener('click', handleResetCurrentAnswer);
+
+        dom.resetAllAnswersBtn.addEventListener('click', () => {
+            if (Object.keys(state.customAnswers).length === 0) {
+                showToast('Tất cả câu hỏi đang dùng đáp án mặc định rồi nè! 🌸');
+                return;
+            }
+            dom.confirmResetModal.classList.remove('hidden');
+        });
+
+        dom.cancelResetAllBtn.addEventListener('click', () => {
+            dom.confirmResetModal.classList.add('hidden');
+        });
+
+        dom.confirmResetAllBtn.addEventListener('click', handleResetAllCustomAnswers);
+
+        dom.prevBtn.addEventListener('click', () => {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderCurrentQuestion();
+            }
+        });
+
+        dom.nextBtn.addEventListener('click', () => {
+            if (state.currentIndex < state.activeQuestions.length - 1) {
+                state.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                showResultScreen();
+            }
+        });
+
+        dom.finishEarlyBtn.addEventListener('click', showResultScreen);
+        dom.retryScopeBtn.addEventListener('click', retryCurrentScope);
+        dom.retryWrongBtn.addEventListener('click', retryWrongInScope);
+
+        dom.reviewScopeBtn.addEventListener('click', () => {
+            dom.resultSection.classList.add('hidden');
+            dom.quizSection.classList.remove('hidden');
+            renderCurrentQuestion();
+        });
+
+        // Hỗ trợ phím tắt mũi tên trái / phải để chuyển câu nhanh
+        document.addEventListener('keydown', (e) => {
+            if (!dom.confirmResetModal.classList.contains('hidden')) return;
+            if (!dom.resultSection.classList.contains('hidden')) return;
+
+            if (e.key === 'ArrowLeft') {
+                if (state.currentIndex > 0) {
+                    e.preventDefault();
+                    state.currentIndex--;
+                    renderCurrentQuestion();
+                }
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (state.currentIndex < state.activeQuestions.length - 1) {
+                    state.currentIndex++;
+                    renderCurrentQuestion();
+                } else {
+                    showResultScreen();
+                }
+            }
+        });
+
+        // Khởi chạy ứng dụng khi trang sẵn sàng
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedPreferences();
+            loadSavedAvatar();
+            applyHeartToggleUI();
+            setScope('all');
+        });
+    </script>
+</body>
+</html>
